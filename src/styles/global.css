@@ -269,6 +269,7 @@ summary { cursor: pointer; color: var(--link); width: fit-content; }
 .prose li::marker { color: var(--royal); }
 .prose :is(th, td) { padding: .6rem 1.2rem .6rem 0; border-bottom: 1px solid var(--rule); line-height: 1.45; }
 @media (max-width: 30rem) { .prose table { font-size: .95rem; } .prose :is(th, td) { padding-right: .7rem; } }
+@media (max-width: 23rem) { .prose table { font-size: .85rem; } .prose :is(th, td) { padding-right: .5rem; } }
 .next { display: block; color: var(--fg); text-decoration: none; padding-block: clamp(2.5rem, 5vw, 4rem); }
 .next .wrap { display: grid; gap: .6rem; }
 .next .display { font-size: clamp(3rem, 1rem + 8vw, 7rem); }
@@ -296,8 +297,8 @@ summary { cursor: pointer; color: var(--link); width: fit-content; }
 
 /* About and 404 */
 .about-head { overflow: clip; }
-.about-head .wrap { display: grid; padding-bottom: 0; }
-.about-head h1 { font-size: clamp(3rem, 1rem + 7.6vw, 7.4rem); }
+.about-head .wrap { display: grid; grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
+.about-head h1 { font-size: clamp(2.2rem, 1rem + 7.6vw, 7.4rem); }
 .thai-name { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.3rem); margin-top: 1rem; font-weight: 600; }
 .about-head .portrait { width: min(75%, 22rem); margin: 2rem auto 0; }
 .about-body { padding-block: var(--gap); }
