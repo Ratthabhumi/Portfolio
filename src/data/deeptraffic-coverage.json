@@ -1,0 +1,67 @@
+{
+  "source": "https://github.com/Ratthabhumi/DeepTraffic/blob/fe120ac5b23392ba268300db2b3a41c2c2440afe/results/test.json",
+  "model": "fcnn",
+  "target": 90,
+  "months": [
+    {
+      "month": "2017-10",
+      "coverage": 87.9,
+      "hours": 743
+    },
+    {
+      "month": "2017-11",
+      "coverage": 87.3,
+      "hours": 707
+    },
+    {
+      "month": "2017-12",
+      "coverage": 84.1,
+      "hours": 730
+    },
+    {
+      "month": "2018-01",
+      "coverage": 84.8,
+      "hours": 738
+    },
+    {
+      "month": "2018-02",
+      "coverage": 90.6,
+      "hours": 670
+    },
+    {
+      "month": "2018-03",
+      "coverage": 89.8,
+      "hours": 708
+    },
+    {
+      "month": "2018-04",
+      "coverage": 90.7,
+      "hours": 719
+    },
+    {
+      "month": "2018-05",
+      "coverage": 93.4,
+      "hours": 740
+    },
+    {
+      "month": "2018-06",
+      "coverage": 94.4,
+      "hours": 716
+    },
+    {
+      "month": "2018-07",
+      "coverage": 94.5,
+      "hours": 744
+    },
+    {
+      "month": "2018-08",
+      "coverage": 94.7,
+      "hours": 730
+    },
+    {
+      "month": "2018-09",
+      "coverage": 91.1,
+      "hours": 720
+    }
+  ]
+}

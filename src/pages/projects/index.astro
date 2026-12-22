@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../data/profile';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const tools = [
+  {
+    title: 'Sticker OCR',
+    href: 'https://github.com/Ratthabhumi/Sticker_OCR',
+    text: 'A Windows desktop tool that reads serial numbers from device stickers, creates the matching USB folders and writes a CSV log.',
+  },
+  {
+    title: 'BitLocker Check',
+    href: 'https://github.com/Ratthabhumi/Bitlocker_Check',
+    text: 'A portable PowerShell utility that checks and completes BitLocker encryption on drive C: and keeps append-only evidence files.',
+  },
+];
+---
+
+<Base title="Projects" description="Case studies in document OCR, agent infrastructure, traffic forecasting and infrastructure evidence, each with its tests and limits.">
+  <header class="page-head"><div class="wrap">
+    <h1>Projects</h1>
+    <p class="lede">Each case study covers the problem, my part in it, the decisions, the evidence and what is still missing.</p>
+  </div></header>
+  <div class="wrap">
+    <ul class="index">
+      {projects.map(({ id, data }) => (
+        <li>
+          <h2><a href={url(`projects/${id}/`)}>{data.title}</a></h2>
+          <p>{data.summary}</p>
+          <dl>
+            <div><dt>Area</dt><dd>{data.category}</dd></div>
+            <div><dt>Built with</dt><dd>{data.stack.slice(0, 5).join(', ')}</dd></div>
+          </dl>
+        </li>
+      ))}
+    </ul>
+    <section class="tools" aria-labelledby="tools-h">
+      <h2 id="tools-h">Smaller tools</h2>
+      <ul>{tools.map((t) => <li><h3><a href={t.href}>{t.title}</a></h3><p>{t.text}</p></li>)}</ul>
+    </section>
+  </div>
+</Base>

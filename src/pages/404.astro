@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../data/profile';
+---
+
+<Base title="Page not found" description="This page does not exist." noindex>
+  <header class="page-head"><div class="wrap">
+    <h1>Page not found</h1>
+    <p class="lede">The address may have changed. Start again from the <a href={url('projects/')}>project list</a>.</p>
+  </div></header>
+</Base>

@@ -1,0 +1,17 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { profile, url } from '../data/profile';
+
+const page = (await getEntry('pages', 'about'))!;
+const { Content } = await render(page);
+---
+
+<Base title={page.data.title} description={page.data.description}>
+  <header class="page-head"><div class="wrap">
+    <h1>{page.data.title}</h1>
+    <p class="lede">{page.data.description}</p>
+    {profile.cv && <p class="actions"><a class="button" href={url(profile.cv)}>Download CV</a></p>}
+  </div></header>
+  <div class="wrap"><div class="prose about"><Content /></div></div>
+</Base>
