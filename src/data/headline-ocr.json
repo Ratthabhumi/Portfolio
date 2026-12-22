@@ -1,0 +1,9 @@
+{
+  "note": "Output of OCR_Center's pipeline (Tesseract 5.3.4, language auto) on an image of the home page headline, 22 December 2026. `read` is what the engine returned.",
+  "lines": [
+    { "text": "Ratthabhumi Peansukmanee", "read": "Ratthabhumi Peansukmanee", "confidence": 91.6 },
+    { "text": "รัฐภูมิ เพียรสุขมณี", "read": "รัฐภูมิ เพียรสุขมณี", "confidence": 94.1 },
+    { "text": "I build software that", "read": "| build software that", "confidence": 96.6 },
+    { "text": "keeps its evidence.", "read": "keeps its evidence.", "confidence": 96.1 }
+  ]
+}

@@ -1,0 +1,16 @@
+---
+interface Props {
+  level: 'yes' | 'partly' | 'no';
+}
+const { level } = Astro.props;
+const word = { yes: 'Yes', partly: 'Partly', no: 'No' }[level];
+---
+
+<span class={`level level-${level}`}>
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+    <rect x="1" y="1" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"></rect>
+    {level === 'yes' && <path d="M4 8.2l2.8 2.8L12 5.4" fill="none" stroke="currentColor" stroke-width="2.2" />}
+    {level === 'partly' && <path d="M2 14V8h12v6z" fill="currentColor" />}
+  </svg>
+  {word}
+</span>

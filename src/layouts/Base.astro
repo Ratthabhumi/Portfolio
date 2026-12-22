@@ -1,0 +1,85 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import { profile, url } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description: string;
+  noindex?: boolean;
+}
+const { title, description, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${profile.name}` : `${profile.name} | Engineering portfolio`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL(url('og.png'), Astro.site);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  alternateName: profile.nameThai,
+  url: new URL(url(), Astro.site).href,
+  affiliation: { '@type': 'CollegeOrUniversity', name: "King Mongkut's Institute of Technology Ladkrabang" },
+  sameAs: [profile.github, profile.linkedin, profile.fastwork],
+};
+const nav = [
+  { label: 'Projects', path: 'projects/' },
+  { label: 'About', path: 'about/' },
+  { label: 'Contact', path: 'contact/' },
+];
+const isCurrent = (path: string) => Astro.url.pathname.startsWith(url(path));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.name}. I build software that keeps its evidence.`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#fbdde3" />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="sitemap" href={url('sitemap-index.xml')} />
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-body" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="home" href={url()} aria-label={`${profile.name}, home`}>Ratthabhumi<span> Peansukmanee</span></a>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map((n) => (
+              <li><a href={url(n.path)} aria-current={isCurrent(n.path) ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>{profile.name}, Bangkok</p>
+        <ul>
+          <li><a href={profile.github}>GitHub</a></li>
+          <li><a href={profile.linkedin}>LinkedIn</a></li>
+          <li><a href={profile.fastwork}>Fastwork</a></li>
+          {profile.cv && <li><a href={url(profile.cv)}>CV (PDF)</a></li>}
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
