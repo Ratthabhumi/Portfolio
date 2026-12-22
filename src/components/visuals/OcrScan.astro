@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import scan from '../../assets/ocr-center/invoice-scan.png';
+import data from '../../data/ocr-scan.json';
+
+// Pointing at a line highlights its box, and the other way round. CSS only.
+const pairs = data.lines
+  .map((_, i) => `.scan:has([data-l="${i}"]:hover) [data-l="${i}"]`)
+  .join(',');
+const css = `${pairs}{--on:1}`;
+const least = data.lines.reduce((m, l, i, a) => (l.score < a[m].score ? i : m), 0);
+const thai = (s: string) => /[\u0E00-\u0E7F]/.test(s);
+---
+
+<figure class="scan">
+  <div class="scan-page">
+    <Image src={scan} alt="A noisy, slightly rotated scan of a synthetic Thai and English invoice" widths={[400, 700, 1120]} sizes="(min-width: 60rem) 45vw, 92vw" quality={60} />
+    {data.lines.map((l, i) => (
+      <i data-l={i} class:list={{ least: i === least }} aria-hidden="true" style={`left:${l.box[0]}%;top:${l.box[1]}%;width:${l.box[2]}%;height:${l.box[3]}%`}></i>
+    ))}
+  </div>
+  <ol aria-label="Lines read from the scan, with the engine's confidence">
+    {data.lines.map((l, i) => (
+      <li data-l={i} class:list={{ least: i === least }}><span lang={thai(l.text) ? 'th' : undefined}>{l.text}</span><b>{l.score.toFixed(1)}</b></li>
+    ))}
+  </ol>
+  <figcaption>Real output from a synthetic test invoice. The number is the engine's confidence, not proof. Red is the line it was least sure of.</figcaption>
+</figure>
+<style is:inline set:html={css}></style>

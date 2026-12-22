@@ -7,8 +7,10 @@ interface Props {
   title?: string;
   description: string;
   noindex?: boolean;
+  /** Colour behind the site header, matching the top of the page. */
+  tone: 'royal' | 'mist' | 'ink' | 'white' | 'sky';
 }
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, tone } = Astro.props;
 const fullTitle = title ? `${title} | ${profile.name}` : `${profile.name} | Engineering portfolio`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL(url('og.png'), Astro.site);
@@ -45,10 +47,10 @@ const isCurrent = (path: string) => Astro.url.pathname.startsWith(url(path));
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${profile.name}. I build software that keeps its evidence.`} />
+    <meta property="og:image:alt" content={`${profile.name}. I build systems. I prove they work.`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="theme-color" content="#fbdde3" />
+    <meta name="theme-color" content="#1f3fe0" />
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
     <link rel="sitemap" href={url('sitemap-index.xml')} />
     <Font cssVariable="--font-display" preload />
@@ -57,7 +59,7 @@ const isCurrent = (path: string) => Astro.url.pathname.startsWith(url(path));
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
+    <header class={`site-header tone-${tone}`}>
       <div class="wrap">
         <a class="home" href={url()} aria-label={`${profile.name}, home`}>Ratthabhumi<span> Peansukmanee</span></a>
         <nav aria-label="Main">

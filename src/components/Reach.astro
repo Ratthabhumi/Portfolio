@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import chibi from '../assets/people/chibi-laptop.png';
+import { profile, url } from '../data/profile';
+interface Props {
+  as?: 'h1' | 'h2';
+}
+const { as: Tag = 'h2' } = Astro.props;
+const links = [
+  { label: 'LinkedIn', href: profile.linkedin, detail: 'Roles, and questions about a project' },
+  { label: 'GitHub', href: profile.github, detail: 'Source code, tests and results' },
+  { label: 'Fastwork', href: profile.fastwork, detail: 'Freelance Python automation' },
+  ...(profile.cv ? [{ label: 'CV', href: url(profile.cv), detail: 'One page, PDF' }] : []),
+];
+---
+
+<section class="reach">
+  <div class="wrap">
+    <Tag class="display">Ask me how<br />it was tested.</Tag>
+    <ul>{links.map((l) => <li><a href={l.href}><strong>{l.label}</strong><span>{l.detail}</span></a></li>)}</ul>
+    <Image src={chibi} alt="" width={261} class="chibi" loading={Tag === 'h1' ? 'eager' : 'lazy'} />
+  </div>
+</section>

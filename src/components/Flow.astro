@@ -1,14 +1,9 @@
 ---
 interface Props {
-  caption: string;
   steps: { name: string; detail: string }[];
 }
-const { caption, steps } = Astro.props;
 ---
 
-<figure class="flow">
-  <figcaption>{caption}</figcaption>
-  <ol>
-    {steps.map((s) => <li><strong>{s.name}</strong><span>{s.detail}</span></li>)}
-  </ol>
-</figure>
+<ol class="flow">
+  {Astro.props.steps.map((s) => <li><strong>{s.name}</strong><span>{s.detail}</span></li>)}
+</ol>

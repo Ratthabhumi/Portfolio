@@ -16,7 +16,7 @@ Kanematsu Electronics (Thailand) Ltd., 2026
 - Worked in a team that deployed about 300 PCs and notebooks over three months. I handled imaging, post-deployment checks, handover and troubleshooting.
 - Assisted senior engineers in preparing about 100 enterprise servers, from hardware inspection to OS installation.
 - Assisted with Cisco Catalyst installation and VLAN setup, and used FortiGate through its GUI and CLI.
-- Developed [EIMS](https://github.com/Ratthabhumi/EIMS) separately as an academic prototype.
+- Developed [EIMS](/Portfolio/projects/eims/) separately as an academic prototype.
 
 ## Education
 

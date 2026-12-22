@@ -1,140 +1,97 @@
 ---
 import { Image } from 'astro:assets';
-import { getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Level from '../components/Level.astro';
-import Coverage from '../components/Coverage.astro';
-import Flow from '../components/Flow.astro';
-import ContactLinks from '../components/ContactLinks.astro';
-import ocr from '../data/headline-ocr.json';
-import boxes from '../assets/ocr-center/boxes-crop.png';
+import Visual from '../components/Visual.astro';
+import Reach from '../components/Reach.astro';
+import portrait from '../assets/people/portrait.png';
 import { profile, url } from '../data/profile';
 
-const ocrCenter = (await getEntry('projects', 'ocr-center'))!;
-const chatHand = (await getEntry('projects', 'chat-hand'))!;
-const deepTraffic = (await getEntry('projects', 'deeptraffic'))!;
-const eims = (await getEntry('projects', 'eims'))!;
-const projects = [ocrCenter, chatHand, deepTraffic, eims];
-const [name, nameThai, first, second] = ocr.lines;
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const stages = [
   ['implemented', 'Implemented'],
   ['tested', 'Tested'],
   ['verified', 'Verified in real use'],
   ['production', 'Production-ready'],
 ] as const;
+const skills = [
+  { name: 'Backend and data', tools: 'Python, FastAPI, PostgreSQL, Redis', seen: ['ocr-center', 'eims'] },
+  { name: 'Machine learning', tools: 'PyTorch, XGBoost, scikit-learn, Tesseract', seen: ['deeptraffic', 'ocr-center'] },
+  { name: 'Agents', tools: 'MCP, Node.js, Windows sandboxing', seen: ['chat-hand', 'ocr-center'] },
+  { name: 'Infrastructure', tools: 'Docker Compose, Windows Server, Cisco Catalyst', seen: ['eims'], also: 'my placement at Kanematsu Electronics' },
+];
+const title = (id: string) => projects.find((p) => p.id === id)!.data.title;
 ---
 
-<Base description="Ratthabhumi Peansukmanee, Computer Engineering student at KMITL. Backend, document AI, agent infrastructure and machine learning, with evidence for each claim.">
+<Base description="Ratthabhumi Peansukmanee, Computer Engineering student at KMITL. Backend, document AI, agent infrastructure and machine learning, with evidence for each claim." tone="royal">
   <section class="hero">
     <div class="wrap">
-      <div class="scan">
-        <h1><span class="line">{name.text}<small aria-hidden="true">{name.confidence}</small></span></h1>
-        <p lang="th"><span class="line">{nameThai.text}<small aria-hidden="true">{nameThai.confidence}</small></span></p>
-        <p>
-          <span class="line">{first.text}<small aria-hidden="true">{first.confidence}</small></span>{' '}
-          <span class="line">{second.text}<small aria-hidden="true">{second.confidence}</small></span>
+      <h1 class="display"><span>I build</span> <span>systems.</span> <span>I prove</span> <span>they work.</span></h1>
+      <div class="hero-text">
+        <p class="lede">
+          I'm Ratthabhumi Peansukmanee (<span lang="th">{profile.nameThai}</span>), a Computer Engineering student at KMITL in
+          Bangkok. I work on backend systems, document AI, agent infrastructure and machine learning.
+        </p>
+        <p class="actions">
+          <a class="button" href="#work">See the projects</a>
+          {profile.cv && <a class="button plain" href={url(profile.cv)}>Download CV</a>}
         </p>
       </div>
-      <div class="hero-foot">
-        <div>
-          <p class="lede">
-            I am a Computer Engineering student at KMITL in Bangkok. I work on backend systems, document AI, agent
-            infrastructure and applied machine learning.
-          </p>
-          <p class="actions">
-            <a class="button" href="#work">See the projects</a>
-            {profile.cv && <a class="button plain" href={url(profile.cv)}>Download CV</a>}
-          </p>
+      <Image class="portrait" src={portrait} alt="Ratthabhumi Peansukmanee in a black shirt and a red tie" widths={[480, 800, 1100]} sizes="(min-width: 60rem) 44vw, 80vw" quality={78} loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+  <p class="legend"><span class="wrap"><i aria-hidden="true"></i>On this site, red marks the point where the work gets checked.</span></p>
+
+  <div id="work">
+    {projects.map(({ id, data }) => (
+      <article class={`feature tone-${data.tone} f-${id}`}>
+        <div class="wrap">
+          <header>
+            <h2 class="display"><a href={url(`projects/${id}/`)}>{data.title}</a></h2>
+            <div>
+              <p class="tagline">{data.tagline}</p>
+              <p>{data.brief.result}</p>
+              <p class="go">
+                <a href={url(`projects/${id}/`)}>Read the {data.title} case study</a>
+                {id === 'ocr-center' && <a href={data.links[0].url}>Try the live demo</a>}
+              </p>
+            </div>
+          </header>
+          {data.visual && <Visual name={data.visual} />}
         </div>
-        <p class="scan-note">
-          The boxes and scores are real. I ran this headline through OCR_Center, my Thai and English OCR project. It read
-          the first “I” as “|” and still scored that line 96.6. A confident machine can be wrong, so I keep the original.
-        </p>
-      </div>
-    </div>
+      </article>
+    ))}
+  </div>
+
+  <section class="ledger wrap" aria-labelledby="ledger-h">
+    <h2 id="ledger-h" class="display">How far each one has really gone</h2>
+    <table>
+      <thead><tr><th scope="col">Project</th>{stages.map(([, label]) => <th scope="col">{label}</th>)}</tr></thead>
+      <tbody>
+        {projects.map((p) => (
+          <tr>
+            <th scope="row"><a href={url(`projects/${p.id}/`)}>{p.data.title}</a></th>
+            {stages.map(([key, label]) => (
+              <td data-label={label}><Level level={p.data.stages[key].level} /><span>{p.data.stages[key].note}</span></td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   </section>
 
-  <section id="work" class="wrap work" aria-labelledby="work-h">
-    <h2 id="work-h">Selected projects</h2>
-
-    <article class="feature feature-ocr">
-      <a class="shot" href={url('projects/ocr-center/')} tabindex="-1" aria-hidden="true">
-        <Image src={boxes} alt="" widths={[420, 700, 950]} sizes="(min-width: 900px) 55vw, 92vw" loading="lazy" />
-      </a>
-      <div>
-        <h3><a href={url('projects/ocr-center/')}>{ocrCenter.data.title}</a></h3>
-        <p class="tagline">{ocrCenter.data.tagline}</p>
-        <p>
-          It reads images and PDFs, scores every line and stores human corrections beside the machine's text. Searching
-          Thai works without spaces between words.
-        </p>
-        <p>Try it in the <a href="https://ocr-center-demo.onrender.com">live demo</a>. It sleeps when idle, so allow a minute.</p>
-      </div>
-    </article>
-
-    <article class="feature feature-chat">
-      <div>
-        <h3><a href={url('projects/chat-hand/')}>{chatHand.data.title}</a></h3>
-        <p class="tagline">{chatHand.data.tagline}</p>
-        <p>
-          It lets ChatGPT start coding agents on my PC. Each job is tied to one project, runs in its own Windows sandbox
-          and needs authority that only I can create.
-        </p>
-      </div>
-      <Flow {...chatHand.data.flow} />
-    </article>
-
-    <article class="feature feature-traffic">
-      <Coverage />
-      <div>
-        <h3><a href={url('projects/deeptraffic/')}>{deepTraffic.data.title}</a></h3>
-        <p class="tagline">{deepTraffic.data.tagline}</p>
-        <p>
-          A PyTorch network and XGBoost both halve the error of simple baselines on a US highway dataset. The test year was
-          scored once, after every setting was committed.
-        </p>
-      </div>
-    </article>
-
-    <article class="feature feature-eims">
-      <div>
-        <h3><a href={url('projects/eims/')}>{eims.data.title}</a></h3>
-        <p class="tagline">{eims.data.tagline}</p>
-      </div>
-      <p>
-        My cooperative education project. A USB drive carries the auditor to an offline Windows machine and brings its event
-        logs back. The platform imports them, skips repeats and links every finding to its source.
-      </p>
-    </article>
+  <section class="skills wrap" aria-labelledby="skills-h">
+    <h2 id="skills-h" class="display">What I work with</h2>
+    <dl>
+      {skills.map((s) => (
+        <div>
+          <dt>{s.name}</dt>
+          <dd>{s.tools}</dd>
+          <dd class="seen">Used in {s.seen.map((id, i) => <>{i > 0 && ' and '}<a href={url(`projects/${id}/`)}>{title(id)}</a></>)}{'also' in s && ` and ${s.also}`}</dd>
+        </div>
+      ))}
+    </dl>
   </section>
-
-  <section class="ledger" aria-labelledby="ledger-h">
-    <div class="wrap">
-      <h2 id="ledger-h">How far each project has really gone</h2>
-      <p>Built, tested, verified and production-ready are four different claims. I keep them apart.</p>
-      <table>
-        <thead>
-          <tr><th scope="col">Project</th>{stages.map(([, label]) => <th scope="col">{label}</th>)}</tr>
-        </thead>
-        <tbody>
-          {projects.map((p) => (
-            <tr>
-              <th scope="row"><a href={url(`projects/${p.id}/`)}>{p.data.title}</a></th>
-              {stages.map(([key, label]) => (
-                <td data-label={label}>
-                  <Level level={p.data.stages[key].level} />
-                  <span>{p.data.stages[key].note}</span>
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="wrap reach" aria-labelledby="contact-h">
-    <h2 id="contact-h">Get in touch</h2>
-    <ContactLinks />
-  </section>
+  <Reach />
 </Base>

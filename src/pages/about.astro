@@ -1,17 +1,29 @@
 ---
+import { Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Reach from '../components/Reach.astro';
+import portrait from '../assets/people/portrait.png';
+import chibi from '../assets/people/chibi-arms-crossed.png';
 import { profile, url } from '../data/profile';
 
 const page = (await getEntry('pages', 'about'))!;
 const { Content } = await render(page);
 ---
 
-<Base title={page.data.title} description={page.data.description}>
-  <header class="page-head"><div class="wrap">
-    <h1>{page.data.title}</h1>
-    <p class="lede">{page.data.description}</p>
-    {profile.cv && <p class="actions"><a class="button" href={url(profile.cv)}>Download CV</a></p>}
+<Base title={page.data.title} description={page.data.description} tone="royal">
+  <header class="page-head about-head tone-royal"><div class="wrap">
+    <div>
+      <h1 class="display">Ratthabhumi Peansukmanee</h1>
+      <p class="thai-name" lang="th">{profile.nameThai}</p>
+      <p class="lede">{page.data.description}</p>
+      {profile.cv && <p class="actions"><a class="button" href={url(profile.cv)}>Download CV</a></p>}
+    </div>
+    <Image class="portrait" src={portrait} alt="Ratthabhumi Peansukmanee in a black shirt and a red tie" widths={[420, 700, 1000]} sizes="(min-width: 60rem) 36vw, 70vw" quality={78} loading="eager" fetchpriority="high" />
   </div></header>
-  <div class="wrap"><div class="prose about"><Content /></div></div>
+  <div class="wrap about-body">
+    <div class="prose"><Content /></div>
+    <Image src={chibi} alt="" width={169} class="chibi" />
+  </div>
+  <Reach />
 </Base>

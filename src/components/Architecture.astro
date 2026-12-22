@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+type Props = CollectionEntry<'projects'>['data']['architecture'];
+const { caption, columns } = Astro.props;
+---
+
+<figure class="arch" style={`--n:${columns.length}`}>
+  <figcaption>{caption}</figcaption>
+  <div class="arch-cols">
+    {columns.map((c) => (
+      <section>
+        <h3>{c.name}</h3>
+        <ul>{c.parts.map((p) => <li class:list={{ check: p.check }}><strong>{p.name}</strong><span>{p.detail}</span></li>)}</ul>
+      </section>
+    ))}
+  </div>
+</figure>

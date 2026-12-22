@@ -25,6 +25,41 @@ flow:
     - { name: Recognise, detail: Tesseract reads Thai and English. Weak pages can get one retry at twice the size. }
     - { name: Return, detail: 'Text, Markdown, JSON and searchable PDF, with a box and score per OCR line.' }
     - { name: Correct, detail: A person's edit is stored beside the OCR text and never replaces it. }
+tone: mist
+visual: ocr-scan
+brief:
+  problem: Thai has no spaces between words, and many Thai PDFs hide a corrupted text layer. Ordinary search and copying both fail.
+  contribution: I set the scope, architecture and acceptance tests. Claude wrote much of the code under my direction.
+  result: Text, boxes and scores for every line, plus search that works in Thai. Accuracy on real scans is not measured yet.
+architecture:
+  caption: One Python process and one database. REST and MCP share the same service code.
+  columns:
+    - name: Comes in through
+      parts:
+        - { name: Web page, detail: 'Upload, read, correct and search' }
+        - { name: REST API, detail: Each key belongs to one tenant }
+        - { name: MCP tools, detail: The same documents for AI assistants }
+    - name: Gets processed by
+      parts:
+        - { name: Text-layer check, detail: Rejects corrupted PDF text and sends the page to OCR, check: true }
+        - { name: Tesseract worker, detail: Reads Thai and English behind a replaceable adapter }
+        - { name: Human correction, detail: Stored beside the machine's text, check: true }
+    - name: Is kept in
+      parts:
+        - { name: PostgreSQL 16, detail: 'Results, search index and the job queue' }
+        - { name: Original file, detail: 'Never changed, and matched by SHA-256', check: true }
+evidence:
+  - { claim: The code does what its tests say, check: '29 automated tests with real PostgreSQL and Tesseract, rerun on 22 December 2026', result: 29 passed, url: 'https://github.com/Ratthabhumi/OCR_Center/tree/main/tests' }
+  - { claim: The whole service works together, check: 24 end-to-end checks on a live server, result: 24 passed, url: 'https://github.com/Ratthabhumi/OCR_Center/blob/main/docs/VERIFICATION.md' }
+  - { claim: A crash loses nothing, check: Kill the process during a job and restart it, result: 'All 7 documents intact, job resumed' }
+  - { claim: It reads real screenshots, check: 30 phone screenshots picked at random from 985, result: '0.148 line error rate, preliminary' }
+shots:
+  - src: ../../assets/ocr-center/ocr-lines-confidence.png
+    alt: OCR_Center with a synthetic invoice open, a box around each detected line and a confidence score beside each line of text
+    caption: The running app in demo mode. The invoice is a synthetic test file.
+  - src: ../../assets/ocr-center/search-thai.png
+    alt: OCR_Center search results for the Thai word for Bangkok, listing three matching documents
+    caption: A search for กรุงเทพ finds it inside กรุงเทพมหานคร.
 ---
 
 ## Problem
@@ -56,14 +91,6 @@ I built it with AI assistance. Claude wrote much of the code under my direction,
 ## Implementation
 
 One Python process serves the web UI, REST API, MCP endpoint and OCR worker. REST and MCP call the same service code, so a document uploaded through one can be read through the other. Each API key maps to a tenant, and document queries filter on it.
-
-![OCR_Center showing a noisy synthetic invoice with a box around each detected line and a confidence score beside each line of text](../../assets/ocr-center/ocr-lines-confidence.png)
-
-*The running app in demo mode. The invoice is a synthetic test file from the repository.*
-
-![OCR_Center search results for the Thai word for Bangkok, listing three matching documents](../../assets/ocr-center/search-thai.png)
-
-*A search for กรุงเทพ finds the word inside longer text such as กรุงเทพมหานคร.*
 
 ## Testing and verification
 

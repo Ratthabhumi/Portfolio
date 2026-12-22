@@ -2,7 +2,7 @@
 
 Static portfolio of Ratthabhumi Peansukmanee. Astro and Markdown, tested and deployed by GitHub Actions to GitHub Pages. There is no backend and no client-side JavaScript.
 
-Address after deployment: https://ratthabhumi.github.io/Portfolio/
+Live site: https://ratthabhumi.github.io/Portfolio/
 
 ## Run it
 
@@ -25,11 +25,12 @@ If port 4321 already serves a preview, the tests reuse it. Stop it with `npx ast
 | About, experience, skills | `src/content/pages/about.md` |
 | Profile links | `src/data/profile.ts` |
 | CV | Add or replace `public/Ratthabhumi_Peansukmanee_CV.pdf`, keeping the name |
-| Home page headline | `src/data/headline-ocr.json`, then `npm run build` and `npm run og` |
+| Home page headline and skills | `src/pages/index.astro`. For the share image, edit `scripts/og-image.mjs` and run `npm run og` |
+| Colours and type | The first 20 lines of `src/styles/global.css` |
 
 ### Add a project
 
-Copy an existing file in `src/content/projects/`. Its file name becomes the address. `src/content.config.ts` lists every field, and the build stops if one is missing or wrong. A new project appears on the projects page, in the sitemap and in the status table without other edits.
+Copy an existing file in `src/content/projects/`. Quote any text that contains a comma or colon. Its file name becomes the address. `src/content.config.ts` lists every field, and the build stops if one is missing or wrong. A new project appears on the projects page, in the sitemap and in the status table without other edits.
 
 `stages` holds four separate claims. Each takes `yes`, `partly` or `no`, and a note that says why.
 
@@ -38,7 +39,11 @@ Copy an existing file in `src/content/projects/`. Its file name becomes the addr
 - **Verified:** someone used it on real input, and the result is recorded.
 - **Production:** it is ready for other people to depend on.
 
-The boxes and scores in the headline came from running it through OCR_Center. If the headline changes, run it again rather than editing the scores.
+`tone` sets the page colour. `visual` names a diagram in `src/components/visuals/`, and can be left out. Red appears only where work gets checked: in the diagrams, on `check: true` parts of an architecture and beside results.
+
+The diagrams show recorded results. `src/data/ocr-scan.json` is OCR_Center output for a synthetic invoice, and `src/data/deeptraffic-week.json` is one week of the committed DeepTraffic predictions joined with the UCI counts (CC BY 4.0). Replace them with new output rather than editing the numbers.
+
+The portrait is a real photo with its background removed. The illustrated character is used on About, Contact and the 404 page only.
 
 Without the CV file, every link to it disappears and its download test is skipped.
 

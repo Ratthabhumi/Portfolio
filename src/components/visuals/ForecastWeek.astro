@@ -1,0 +1,52 @@
+---
+import data from '../../data/deeptraffic-week.json';
+
+type Row = [string, number | null, number | null, number | null];
+const rows = data.hours as Row[];
+const W = 1200;
+const H = 400;
+const MAX = 7000;
+const start = Date.parse(`${rows[0][0]}:00Z`);
+const span = 7 * 24 * 3600e3;
+const x = (t: string) => ((Date.parse(`${t}:00Z`) - start) / span) * W;
+const y = (v: number) => H - (Math.max(0, v) / MAX) * H;
+const full = rows.filter((r): r is [string, number, number, number] => r.every((v) => v !== null));
+const pt = (t: string, v: number) => `${x(t).toFixed(1)},${y(v).toFixed(1)}`;
+const band = `M${full.map((r) => pt(r[0], r[2])).join('L')}L${full.toReversed().map((r) => pt(r[0], r[1])).join('L')}Z`;
+const line = `M${full.map((r) => pt(r[0], r[3])).join('L')}`;
+const misses = full.filter(([, lo, hi, v]) => v < lo || v > hi);
+const days = Array.from({ length: 7 }, (_, i) => {
+  const d = new Date(start + i * 24 * 3600e3);
+  const own = full.filter((r) => r[0].startsWith(d.toISOString().slice(0, 10)));
+  const f = (o: Intl.DateTimeFormatOptions) => d.toLocaleDateString('en-GB', { timeZone: 'UTC', ...o });
+  return { short: f({ weekday: 'short' }), date: f({ day: 'numeric', month: 'short' }), scored: own.length, missed: misses.filter((m) => own.some((o) => o[0] === m[0])).length };
+});
+---
+
+<figure class="week">
+  <figcaption>
+    <strong>{data.inside} of {data.scored} hours landed inside the range. The {misses.length} misses are red.</strong>
+    Vehicles per hour on US highway I-94, 25 to 31 December 2017. A 90% range should have missed about 17.
+  </figcaption>
+  <div class="week-plot" aria-hidden="true">
+    {[0, 2000, 4000, 6000].map((t) => <span class="tick" style={`bottom:${(t / MAX) * 100}%`}>{t.toLocaleString('en')}</span>)}
+    <div class="week-draw">
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
+        <path class="band" d={band}></path>
+        <path class="seen" d={line}></path>
+      </svg>
+      {misses.map((r) => (
+        <i title={`${r[0].replace('T', ' ')}:00, counted ${r[3]}, range ${r[1]} to ${r[2]}`} style={`left:${(x(r[0]) / W) * 100}%;top:${(y(r[3]) / H) * 100}%`}></i>
+      ))}
+    </div>
+    <ul>{days.map((d) => <li>{d.short}<span> {d.date}</span></li>)}</ul>
+  </div>
+  <p class="key" aria-hidden="true"><span><i class="k-band"></i>90% range</span><span><i class="k-seen"></i>Counted</span><span><i class="k-miss"></i>Outside the range</span></p>
+  <details>
+    <summary>Show the numbers</summary>
+    <table>
+      <thead><tr><th scope="col">Day</th><th scope="col">Hours scored</th><th scope="col">Outside the range</th></tr></thead>
+      <tbody>{days.map((d) => <tr><th scope="row">{d.short} {d.date}</th><td>{d.scored}</td><td>{d.missed}</td></tr>)}</tbody>
+    </table>
+  </details>
+</figure>
