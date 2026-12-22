@@ -1,6 +1,6 @@
 # Engineering portfolio
 
-Static portfolio of Ratthabhumi Peansukmanee. Astro and Markdown, tested and deployed by GitHub Actions to GitHub Pages. There is no backend and no client-side JavaScript.
+Static portfolio of Ratthabhumi Peansukmanee. Astro and Markdown, tested and deployed by GitHub Actions to GitHub Pages. There is no backend, database or CMS.
 
 Live site: https://ratthabhumi.github.io/Portfolio/
 
@@ -28,22 +28,42 @@ If port 4321 already serves a preview, the tests reuse it. Stop it with `npx ast
 | Home page headline and skills | `src/pages/index.astro`. For the share image, edit `scripts/og-image.mjs` and run `npm run og` |
 | Colours and type | The first 20 lines of `src/styles/global.css` |
 
-### Add a project
+### Add or update a project
 
-Copy an existing file in `src/content/projects/`. Quote any text that contains a comma or colon. Its file name becomes the address. `src/content.config.ts` lists every field, and the build stops if one is missing or wrong. A new project appears on the projects page, in the sitemap and in the status table without other edits.
+One Markdown file is one project. Copy the template, fill it in and push:
 
-`stages` holds four separate claims. Each takes `yes`, `partly` or `no`, and a note that says why.
+```sh
+cp docs/new-project-template.md src/content/projects/my-tool.md
+npm run dev      # shows drafts too
+npm run verify   # the same checks GitHub runs
+```
 
-- **Implemented:** the code exists.
-- **Tested:** automated or recorded tests cover it.
-- **Verified:** someone used it on real input, and the result is recorded.
-- **Production:** it is ready for other people to depend on.
+1. Create or edit the Markdown file.
+2. Add screenshots to `src/assets/projects/<slug>/`.
+3. Update the metadata and evidence.
+4. Run `npm run verify`.
+5. Commit and push to `main`.
+6. GitHub Actions validates, builds, tests and deploys.
+7. Open the published page and check it.
 
-`tone` sets the page colour. `visual` names a diagram in `src/components/visuals/`, and can be left out. Red appears only where work gets checked: in the diagrams, on `check: true` parts of an architecture and beside results.
+The site shows a project only when it has `published: true`. A missing field, an unknown field or a missing image stops the build, and the live site stays as it was.
 
-The diagrams show recorded results. `src/data/ocr-scan.json` is OCR_Center output for a synthetic invoice, and `src/data/deeptraffic-week.json` is one week of the committed DeepTraffic predictions joined with the UCI counts (CC BY 4.0). Replace them with new output rather than editing the numbers.
+- [Add a project](docs/ADDING_A_PROJECT.md): fields, names, screenshots, status levels, error messages and the publication checklist.
+- [Update evidence](docs/UPDATING_PROJECT_EVIDENCE.md): what each number must carry, and when an old result may stay.
 
-The portrait is a real photo with its background removed. The illustrated character is used on About, Contact and the 404 page only.
+## How it is built
+
+| Part | Where |
+| --- | --- |
+| Rules for project files | `src/content/schema.ts` |
+| Case study and project list | `src/pages/projects/`, from components such as `ProjectHero`, `ProjectCard` and `EvidencePanel` |
+| Diagrams of recorded results | `src/components/visuals/` |
+| The Proof Lab | `src/components/lab/`, `src/scripts/lab.ts` and recorded data in `src/data/lab/` |
+| "Check this page" on the home page | `src/scripts/check-page.ts` |
+
+The only JavaScript is on the home page. It makes no requests, stores nothing, and the page can be read without it. Red marks only the points where work gets checked.
+
+The portrait is a real photo with its background removed. The illustrated character appears in the Proof Lab, About, Contact and the 404 page.
 
 Without the CV file, every link to it disappears and its download test is skipped.
 

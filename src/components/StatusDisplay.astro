@@ -1,0 +1,16 @@
+---
+import Level from './Level.astro';
+import { statuses, type Project } from '../data/projects';
+interface Props {
+  data: Project['data'];
+  /** Leave out the notes and the first status, for lists. */
+  short?: boolean;
+}
+const { data, short = false } = Astro.props;
+---
+
+<dl class:list={['status', { short }]}>
+  {statuses.slice(short ? 1 : 0).map(([key, label]) => (
+    <div><dt>{label}</dt><dd><Level level={data[key].level} />{!short && <span>{data[key].note}</span>}</dd></div>
+  ))}
+</dl>

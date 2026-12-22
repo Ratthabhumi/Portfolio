@@ -1,27 +1,32 @@
 ---
+const { compact = false } = Astro.props as { compact?: boolean };
 const refused = ['Reading secrets', 'Reaching another project', 'Writing outside the approved folder', 'Reusing an approval', 'Swapping the agent program'];
 ---
 
-<figure class="gate" aria-label="How a request passes the approval gate">
-  <div class="gate-ask">
-    <p class="part">Can ask</p>
-    <p class="node"><strong>ChatGPT</strong>Turns my message into a call to one of 19 tools.</p>
-    <p class="node"><strong>Control plane</strong>Ties the job to one registered project, then stops and waits.</p>
-  </div>
-  <div class="gate-bar">
-    <p><strong>I approve on the PC</strong>One approval covers one exact request. Routine read-only work can use a grant I typed earlier, which expires.</p>
-  </div>
-  <div class="gate-run">
-    <p class="part">Can run</p>
-    <div class="box">
-      <p>Windows sandbox, removed after the job</p>
-      <p class="node"><strong>Coding agent</strong>Claude Code or OpenCode</p>
-      <p class="node"><strong>One project folder</strong>Writes only where approved</p>
+{compact ? (
+  <div class="mini-gate"><span>Ask</span><b>Approve</b><span>Run</span></div>
+) : (
+  <figure class="gate" aria-label="How a request passes the approval gate">
+    <div class="gate-ask">
+      <p class="part">Can ask</p>
+      <p class="node"><strong>ChatGPT</strong>Turns my message into a call to one of 19 tools.</p>
+      <p class="node"><strong>Control plane</strong>Ties the job to one registered project, then stops and waits.</p>
     </div>
-    <p class="node"><strong>Audit log</strong>Each record carries the hash of the one before it.</p>
-  </div>
-  <figcaption>
-    <span>Refused in tests:</span>
-    <ul>{refused.map((r) => <li>{r}</li>)}</ul>
-  </figcaption>
-</figure>
+    <div class="gate-bar">
+      <p><strong>I approve on the PC</strong>One approval covers one exact request. Routine read-only work can use a grant I typed earlier, which expires.</p>
+    </div>
+    <div class="gate-run">
+      <p class="part">Can run</p>
+      <div class="box">
+        <p>Windows sandbox, removed after the job</p>
+        <p class="node"><strong>Coding agent</strong>Claude Code or OpenCode</p>
+        <p class="node"><strong>One project folder</strong>Writes only where approved</p>
+      </div>
+      <p class="node"><strong>Audit log</strong>Each record carries the hash of the one before it.</p>
+    </div>
+    <figcaption>
+      <span>Refused in tests:</span>
+      <ul>{refused.map((r) => <li>{r}</li>)}</ul>
+    </figcaption>
+  </figure>
+)}

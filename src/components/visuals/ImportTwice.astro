@@ -1,30 +1,40 @@
 ---
+const { compact = false } = Astro.props as { compact?: boolean };
 // Counts returned by the import API for a synthetic 18-event report, 23 December 2026.
 const events = 18;
 const analysed = 10;
 const cells = Array.from({ length: events });
 ---
 
-<figure class="twice">
-  <div>
-    <p class="part">First import</p>
-    <p class="cells" aria-hidden="true">{cells.map((_, i) => <i class={i < analysed ? 'done' : 'new'}></i>)}</p>
-    <dl>
-      <div><dt>Received</dt><dd>18</dd></div>
-      <div><dt>New</dt><dd>18</dd></div>
-      <div><dt>Analysed</dt><dd>10</dd></div>
-      <div><dt>Skipped</dt><dd>0</dd></div>
-    </dl>
+{compact ? (
+  <div class="mini-import">
+    <p>First import</p>
+    <div class="cells">{cells.map((_, i) => <i class={i < analysed ? 'done' : 'new'}></i>)}</div>
+    <p>Same file, again</p>
+    <div class="cells">{cells.map(() => <i class="dup"></i>)}</div>
   </div>
-  <div>
-    <p class="part">Same file, again</p>
-    <p class="cells" aria-hidden="true">{cells.map(() => <i class="dup"></i>)}</p>
-    <dl>
-      <div><dt>Received</dt><dd>18</dd></div>
-      <div><dt>New</dt><dd>0</dd></div>
-      <div><dt>Analysed</dt><dd>0</dd></div>
-      <div class="hit"><dt>Skipped</dt><dd>18</dd></div>
-    </dl>
-  </div>
-  <figcaption>Counts returned by the running system for a synthetic report of 18 events. It analyses at most 10 per import.</figcaption>
-</figure>
+) : (
+  <figure class="twice">
+    <div>
+      <p class="part">First import</p>
+      <p class="cells" aria-hidden="true">{cells.map((_, i) => <i class={i < analysed ? 'done' : 'new'}></i>)}</p>
+      <dl>
+        <div><dt>Received</dt><dd>18</dd></div>
+        <div><dt>New</dt><dd>18</dd></div>
+        <div><dt>Analysed</dt><dd>10</dd></div>
+        <div><dt>Skipped</dt><dd>0</dd></div>
+      </dl>
+    </div>
+    <div>
+      <p class="part">Same file, again</p>
+      <p class="cells" aria-hidden="true">{cells.map(() => <i class="dup"></i>)}</p>
+      <dl>
+        <div><dt>Received</dt><dd>18</dd></div>
+        <div><dt>New</dt><dd>0</dd></div>
+        <div><dt>Analysed</dt><dd>0</dd></div>
+        <div class="hit"><dt>Skipped</dt><dd>18</dd></div>
+      </dl>
+    </div>
+    <figcaption>Counts returned by the running system for a synthetic report of 18 events. It analyses at most 10 per import.</figcaption>
+  </figure>
+)}

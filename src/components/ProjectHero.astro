@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import Visual from './Visual.astro';
+import { url } from '../data/profile';
+import { labs } from '../data/labs';
+import type { Project } from '../data/projects';
+interface Props {
+  project: Project;
+}
+const { id, data } = Astro.props.project;
+const inLab = labs.some((l) => l.id === id);
+const links = [
+  ...(data.demoLink ? [{ label: 'Try the live demo', url: data.demoLink.url }] : []),
+  ...(data.repositoryLink ? [{ label: 'Read the source', url: data.repositoryLink }] : []),
+  ...data.otherLinks,
+];
+---
+
+<header class={`page-head case-head tone-${data.tone}`}>
+  <div class="wrap">
+    <h1 class="display">{data.title}</h1>
+    <p class="lede">{data.tagline}</p>
+    {(inLab || links.length > 0) && (
+      <ul class="links">
+        {inLab && <li><a href={`${url()}#lab-${id}`}>Work through it in the Proof Lab</a></li>}
+        {links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}
+      </ul>
+    )}
+    {data.demoLink && <p class="access">{data.demoLink.note}</p>}
+    {data.accessNote && <p class="access">{data.accessNote}</p>}
+    {data.visual ? <Visual name={data.visual} />
+      : data.heroImage && <Image class="hero-shot" src={data.heroImage.src} alt={data.heroImage.alt} widths={[600, 1100, 1800]} sizes="(min-width: 80rem) 75rem, 92vw" loading="eager" />}
+  </div>
+</header>

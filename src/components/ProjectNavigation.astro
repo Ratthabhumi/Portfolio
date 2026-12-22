@@ -1,0 +1,12 @@
+---
+import { url } from '../data/profile';
+import type { Project } from '../data/projects';
+interface Props {
+  next: Project;
+}
+const { next } = Astro.props;
+---
+
+<a class={`next tone-${next.data.tone}`} href={url(`projects/${next.id}/`)}>
+  <span class="wrap"><span>Next project</span><strong class="display">{next.data.title}</strong><span>{next.data.tagline}</span></span>
+</a>

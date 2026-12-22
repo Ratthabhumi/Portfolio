@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import chibi from '../../assets/people/chibi-thinking.png';
+import LabOcr from './LabOcr.astro';
+import LabChat from './LabChat.astro';
+import LabTraffic from './LabTraffic.astro';
+import LabEims from './LabEims.astro';
+import { labs } from '../../data/labs';
+import { getProjects } from '../../data/projects';
+
+const published = new Set((await getProjects()).map((p) => p.id));
+const shown = labs.filter((l) => published.has(l.id));
+const parts = { 'ocr-center': LabOcr, 'chat-hand': LabChat, deeptraffic: LabTraffic, eims: LabEims };
+---
+
+{shown.length > 0 && (
+  <section class={`lab tone-${shown[0].tone}`} id="proof-lab" aria-labelledby="lab-h">
+    <div class="wrap">
+      <header class="lab-head">
+        <div>
+          <h2 id="lab-h" class="display">The Proof Lab</h2>
+          <p class="lede">Work through each system yourself. The rules and results are real, the documents and machines are test ones, and everything runs in this page.</p>
+        </div>
+        <Image src={chibi} alt="" width={258} class="chibi" />
+      </header>
+      <div class="lab-tabs needs-js" role="tablist" aria-label="Choose a project">
+        {shown.map((l, i) => (
+          <button type="button" role="tab" id={`tab-${l.id}`} aria-controls={`lab-${l.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tone={l.tone}>{l.name}</button>
+        ))}
+      </div>
+      {shown.map((l) => {
+        const Part = parts[l.id];
+        return <Part />;
+      })}
+    </div>
+  </section>
+)}
+
+<script>
+  import '../../scripts/lab';
+</script>

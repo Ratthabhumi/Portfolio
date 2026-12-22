@@ -1,0 +1,27 @@
+---
+import StatusDisplay from './StatusDisplay.astro';
+import { kinds, showDate, verifications, type Project } from '../data/projects';
+interface Props {
+  data: Project['data'];
+}
+const { data } = Astro.props;
+---
+
+{data.evidence.length > 0 && (
+  <table class="proof">
+    <thead><tr><th scope="col">Claim</th><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      {data.evidence.map((e) => (
+        <tr>
+          <th scope="row">{e.claim}</th>
+          <td>
+            {e.check}
+            <small>{kinds[e.kind]}, {showDate(e.measuredAt)}, {verifications[e.verification]}. {e.url ? <a href={e.url} aria-label={`${e.source}, for: ${e.claim}`}>{e.source}</a> : e.source}</small>
+          </td>
+          <td class="result">{e.result}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+)}
+<StatusDisplay data={data} />

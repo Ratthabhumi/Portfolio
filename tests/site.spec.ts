@@ -62,16 +62,22 @@ for (const path of pages) {
       });
     }
 
-    test('loads without errors, script files or third-party requests', async ({ page, baseURL }) => {
+    test('loads without errors or third-party requests, and with little script', async ({ page, baseURL }) => {
       const problems: string[] = [];
       page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
       page.on('pageerror', (e) => problems.push(e.message));
       page.on('request', (r) => {
         if (new URL(r.url()).origin !== new URL(baseURL!).origin) problems.push(`third party: ${r.url()}`);
-        if (r.resourceType() === 'script') problems.push(`script: ${r.url()}`);
       });
       await page.goto(path, { waitUntil: 'networkidle' });
       expect(problems).toEqual([]);
+      const script = await page.evaluate(() =>
+        (performance.getEntriesByType('resource') as PerformanceResourceTiming[])
+          .filter((r) => r.name.endsWith('.js'))
+          .reduce((sum, r) => sum + r.decodedBodySize, 0),
+      );
+      // Only the home page has a script file, for the Proof Lab.
+      expect(script).toBeLessThanOrEqual(path === BASE ? 30_000 : 0);
     });
   });
 }

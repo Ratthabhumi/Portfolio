@@ -1,23 +1,119 @@
 ---
 title: OCR_Center
 tagline: Thai and English OCR that never loses the original.
-summary: Thai and English OCR for images and PDFs, with a web UI, REST API and MCP tools. Every result traces back to an unchanged original file.
-order: 1
+summary: 'Thai and English OCR for images and PDFs, with a web UI, REST API and MCP tools. Every result traces back to an unchanged original file.'
 category: Document intelligence
-role: Owner and engineering lead
-period: '2026'
-stack: [Python, FastAPI, PostgreSQL 16, pg_trgm, Tesseract 5, pypdfium2, OCRmyPDF, MCP, Docker Compose, GitHub Actions]
-links:
-  - { label: Try the live demo, url: 'https://ocr-center-demo.onrender.com' }
-  - { label: Read the source, url: 'https://github.com/Ratthabhumi/OCR_Center' }
+updatedAt: 2026-12-23
+published: true
+featured: true
+order: 1
+tone: mist
+card: right
+visual: ocr-scan
+homeShows: image
+sections: [gallery, flow, decisions, architecture, evidence]
+
+implementationStatus: { level: 'yes', note: 'Upload, OCR, correction, search, REST, MCP and a public demo.' }
+testingStatus: { level: 'yes', note: '29 tests and 24 end-to-end checks on synthetic documents.' }
+verificationStatus: { level: 'partly', note: '30 real screenshots measured. No accuracy figure for scans, invoices or slides.' }
+productionReadiness: { level: 'no', note: Runs on a private machine. The public demo is a limited mode. }
+
+brief:
+  problem: 'Thai has no spaces between words, and many Thai PDFs hide a corrupted text layer. Ordinary search and copying both fail.'
+  contribution: 'I set the scope, architecture and acceptance tests. Claude wrote much of the code under my direction.'
+  result: 'Text, boxes and scores for every line, plus search that works in Thai. Accuracy on real scans is not measured yet.'
+
+heroImage:
+  src: ../../assets/projects/ocr-center/ocr-lines-confidence.png
+  alt: 'OCR_Center with a synthetic invoice open, a box around each detected line and a confidence score beside each line of text'
+gallery:
+  - src: ../../assets/projects/ocr-center/ocr-lines-confidence.png
+    alt: 'OCR_Center with a synthetic invoice open, a box around each detected line and a confidence score beside each line of text'
+    caption: The running app in demo mode. The invoice is a synthetic test file.
+  - src: ../../assets/projects/ocr-center/search-thai.png
+    alt: 'OCR_Center search results for the Thai word for Bangkok, listing three matching documents'
+    caption: A search for กรุงเทพ finds it inside กรุงเทพมหานคร.
+technology: [Python, FastAPI, PostgreSQL 16, pg_trgm, Tesseract 5, pypdfium2, OCRmyPDF, MCP, Docker Compose, GitHub Actions]
+repositoryLink: https://github.com/Ratthabhumi/OCR_Center
+demoLink:
+  url: https://ocr-center-demo.onrender.com
+  note: 'The demo runs on free hosting and sleeps when idle. The first load can take a minute, or need a second try.'
+otherLinks:
   - { label: See the verification run, url: 'https://github.com/Ratthabhumi/OCR_Center/blob/main/docs/VERIFICATION.md' }
-stages:
-  implemented: { level: 'yes', note: 'Upload, OCR, correction, search, REST, MCP and a public demo.' }
-  tested: { level: 'yes', note: '29 tests and 24 end-to-end checks on synthetic documents.' }
-  verified: { level: partly, note: '30 real screenshots measured. No accuracy figure for scans, invoices or slides.' }
-  production: { level: 'no', note: 'Runs on a private machine. The public demo is a limited mode.' }
+
+metrics:
+  - value: '29 of 29'
+    label: automated tests passed
+    kind: local
+    verification: rerun
+    measuredAt: 2026-12-22
+    source: 'Test suite in the repository, with real PostgreSQL and Tesseract'
+    url: https://github.com/Ratthabhumi/OCR_Center/tree/main/tests
+  - value: '24 of 24'
+    label: end-to-end checks passed
+    kind: end-to-end
+    verification: recorded
+    measuredAt: 2026-12-21
+    source: docs/VERIFICATION.md
+    url: https://github.com/Ratthabhumi/OCR_Center/blob/main/docs/VERIFICATION.md
+  - value: '0.148'
+    label: line error rate on 30 real screenshots
+    kind: real-world
+    verification: recorded
+    measuredAt: 2026-12
+    source: docs/benchmark.md. The reference text has not been checked independently
+    url: https://github.com/Ratthabhumi/OCR_Center/blob/main/docs/benchmark.md
+
+evidence:
+  - claim: The code does what its tests say
+    check: '29 automated tests with real PostgreSQL and Tesseract'
+    result: '29 passed'
+    kind: local
+    verification: rerun
+    measuredAt: 2026-12-22
+    source: Test suite in the repository
+    url: https://github.com/Ratthabhumi/OCR_Center/tree/main/tests
+  - claim: The whole service works together
+    check: '24 checks on a live server, with synthetic documents'
+    result: '24 passed'
+    kind: end-to-end
+    verification: recorded
+    measuredAt: 2026-12-21
+    source: docs/VERIFICATION.md
+    url: https://github.com/Ratthabhumi/OCR_Center/blob/main/docs/VERIFICATION.md
+  - claim: A crash loses nothing
+    check: Kill the process during a job and restart it
+    result: 'All 7 documents intact, job resumed'
+    kind: end-to-end
+    verification: recorded
+    measuredAt: 2026-12-21
+    source: docs/VERIFICATION.md
+    url: https://github.com/Ratthabhumi/OCR_Center/blob/main/docs/VERIFICATION.md
+  - claim: It reads real screenshots
+    check: '30 phone screenshots picked at random from 985'
+    result: '0.148 line error rate, preliminary'
+    kind: real-world
+    verification: recorded
+    measuredAt: 2026-12
+    source: docs/benchmark.md
+    url: https://github.com/Ratthabhumi/OCR_Center/blob/main/docs/benchmark.md
+
+decisions:
+  - chose: PostgreSQL as the job queue
+    over: Redis and Celery
+    because: 'One database is enough for work limited by the CPU, and interrupted jobs are queued again at startup.'
+  - chose: Search with all spaces removed
+    over: A Thai word segmenter
+    because: Thai has no spaces between words. Trigram matching works for both languages without guessing where words end.
+  - chose: Check each PDF page before trusting its text
+    over: Using the text layer as it is
+    because: Many Thai PDFs look right on screen and hold corrupted text underneath.
+  - chose: 'Tesseract, behind a replaceable adapter'
+    over: PaddleOCR
+    because: 'Tesseract made far fewer errors on synthetic Thai files. PaddleOCR ran at a reduced size to fit in memory, so this holds for my setup only.'
+
 flow:
-  caption: One document, from upload to a correction that keeps the machine's answer.
+  caption: 'One document, from upload to a correction that keeps the machine''s answer.'
   steps:
     - { name: Store, detail: The upload is saved unchanged and its SHA-256 recorded. }
     - { name: Queue, detail: The document row in PostgreSQL is also the job. }
@@ -25,12 +121,7 @@ flow:
     - { name: Recognise, detail: Tesseract reads Thai and English. Weak pages can get one retry at twice the size. }
     - { name: Return, detail: 'Text, Markdown, JSON and searchable PDF, with a box and score per OCR line.' }
     - { name: Correct, detail: A person's edit is stored beside the OCR text and never replaces it. }
-tone: mist
-visual: ocr-scan
-brief:
-  problem: Thai has no spaces between words, and many Thai PDFs hide a corrupted text layer. Ordinary search and copying both fail.
-  contribution: I set the scope, architecture and acceptance tests. Claude wrote much of the code under my direction.
-  result: Text, boxes and scores for every line, plus search that works in Thai. Accuracy on real scans is not measured yet.
+
 architecture:
   caption: One Python process and one database. REST and MCP share the same service code.
   columns:
@@ -48,18 +139,13 @@ architecture:
       parts:
         - { name: PostgreSQL 16, detail: 'Results, search index and the job queue' }
         - { name: Original file, detail: 'Never changed, and matched by SHA-256', check: true }
-evidence:
-  - { claim: The code does what its tests say, check: '29 automated tests with real PostgreSQL and Tesseract, rerun on 22 December 2026', result: 29 passed, url: 'https://github.com/Ratthabhumi/OCR_Center/tree/main/tests' }
-  - { claim: The whole service works together, check: 24 end-to-end checks on a live server, result: 24 passed, url: 'https://github.com/Ratthabhumi/OCR_Center/blob/main/docs/VERIFICATION.md' }
-  - { claim: A crash loses nothing, check: Kill the process during a job and restart it, result: 'All 7 documents intact, job resumed' }
-  - { claim: It reads real screenshots, check: 30 phone screenshots picked at random from 985, result: '0.148 line error rate, preliminary' }
-shots:
-  - src: ../../assets/ocr-center/ocr-lines-confidence.png
-    alt: OCR_Center with a synthetic invoice open, a box around each detected line and a confidence score beside each line of text
-    caption: The running app in demo mode. The invoice is a synthetic test file.
-  - src: ../../assets/ocr-center/search-thai.png
-    alt: OCR_Center search results for the Thai word for Bangkok, listing three matching documents
-    caption: A search for กรุงเทพ finds it inside กรุงเทพมหานคร.
+
+limitations:
+  - 'No accuracy figures exist for photographed slides, paper scans, invoices or forms.'
+  - Tables come out as lines of text. There is no table extraction.
+  - 'A high confidence score does not mean the text is right. One slide said "$1" and was read as "$4" with a score of 84.'
+  - 'HTTPS setup, user accounts, key rotation, tested backups and monitoring are not in place, so a normal install belongs on a private network.'
+  - The demo runs on free hosting and sleeps when idle. The first load can take about a minute.
 ---
 
 ## Problem
@@ -77,16 +163,6 @@ Keep the original file, make the extracted text useful, and let people fix mista
 I own the project. I decided the scope, architecture and technology, set the engineering direction, and handled testing and acceptance. I run it on my own machine.
 
 I built it with AI assistance. Claude wrote much of the code under my direction, and the commit history shows it.
-
-## Technical decisions
-
-**PostgreSQL is the job queue.** Workers claim documents with `FOR UPDATE SKIP LOCKED`, and jobs interrupted by a crash are queued again at startup. This removes Redis and Celery from the system. The cost is that throughput is limited by one database, which is well above what CPU-bound OCR needs here.
-
-**Search ignores spaces.** Full-text search needs word boundaries that Thai does not have. I search a copy of the text with all spaces removed, using trigram matching. It works for both languages without a Thai word segmenter.
-
-**Each PDF page is checked before its text is trusted.** The pipeline looks for misplaced Thai marks and private-use characters. A bad page goes to OCR and the result carries a warning.
-
-**Tesseract, for now.** I compared it with PaddleOCR on synthetic Thai files, where Tesseract made far fewer errors. PaddleOCR ran with a reduced input size to fit in memory, so this is a result for my setup and not a verdict. The engine sits behind a small adapter so it can be replaced.
 
 ## Implementation
 
@@ -112,11 +188,3 @@ The benchmark uses 30 phone screenshots picked at random from 985 of my own imag
 Clean Thai text cards scored under 0.05. Tiny text in charts and video overlays scored 0.3 to 0.76. The automatic setting made no measurable difference on this set.
 
 The reference text was transcribed during the AI-assisted work, and I have not checked it independently. Treat these figures as preliminary.
-
-## Limitations
-
-- No accuracy figures exist for photographed slides, paper scans, invoices or forms.
-- Tables come out as lines of text. There is no table extraction.
-- A high confidence score does not mean the text is right. One slide said "$1" and was read as "$4" with a score of 84.
-- HTTPS setup, user accounts, key rotation, tested backups and monitoring are not in place, so a normal install belongs on a private network.
-- The demo runs on free hosting and sleeps when idle. The first load can take about a minute.

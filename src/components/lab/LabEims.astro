@@ -1,0 +1,37 @@
+---
+import LabDemo from './LabDemo.astro';
+import data from '../../data/lab/eims.json';
+const steps = [
+  { name: 'Collect', say: 'A USB drive collects 18 events from a machine with no network. Nothing is installed.' },
+  { name: 'Import', say: 'The platform gives every event a fingerprint, stores the new ones and picks at most 10 to analyse.' },
+  { name: 'Import again', say: 'Someone plugs in the same drive twice. Choose what is on it the second time.' },
+  { name: 'Investigate', say: 'Every finding names the event behind it. Pick one and follow it back.' },
+];
+const again = [
+  ['same', 'The same file', 'Nothing changed'],
+  ['one', 'The same file and one new event', '19 events'],
+  ['edited', 'The same file with one message edited', 'Same record, other text'],
+];
+---
+
+<LabDemo id="eims" title="What if the same evidence arrives twice?" steps={steps} note="The 18-event synthetic report that was imported into a running EIMS. This page applies the same fingerprint and priority rules in your browser. It does not connect to EIMS.">
+  <div id="eims" data-computer={data.computer} data-events={JSON.stringify(data.events)}>
+    <div data-on="0" class="scroll tall" tabindex="0" role="group" aria-label="Collected events">
+      <table class="events"><thead><tr><th scope="col">Time</th><th scope="col">Severity</th><th scope="col">Provider</th><th scope="col">Event</th><th scope="col">Record</th></tr></thead>
+        <tbody>{data.events.map((e) => <tr><td>{e.occurrence_time.slice(11, 16)}</td><td><b class={`sev sev-${e.severity.toLowerCase()}`}>{e.severity}</b></td><td>{e.provider}</td><td>{e.event_id}</td><td>{e.record_id}</td></tr>)}</tbody></table>
+    </div>
+    <fieldset data-on="2" class="choices needs-js"><legend>On the drive</legend>
+      {again.map(([id, label, note], i) => <label><input type="radio" name="eims-again" value={id} checked={i === 0} /><span><strong>{label}</strong>{note}</span></label>)}
+    </fieldset>
+    <div data-on="1 2">
+      <p class="cells" id="eims-cells" aria-hidden="true"></p>
+      <dl class="counts" id="eims-counts"></dl>
+      <p class="verdict" id="eims-verdict" aria-live="polite"></p>
+      <p class="hash">Fingerprint of <span id="eims-which"></span> <code id="eims-hash"></code></p>
+    </div>
+    <div data-on="3" class="lab-two">
+      <fieldset class="findings needs-js" id="eims-findings"><legend>The 10 events that were analysed</legend></fieldset>
+      <div aria-live="polite"><h5>Source event</h5><dl class="source" id="eims-source"></dl></div>
+    </div>
+  </div>
+</LabDemo>

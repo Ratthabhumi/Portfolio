@@ -1,21 +1,110 @@
 ---
 title: DeepTraffic
 tagline: A traffic forecast that says how wrong it might be.
-summary: One-hour-ahead traffic forecasts with measured uncertainty, comparing a PyTorch network with XGBoost and simple baselines on US highway data.
-order: 3
+summary: 'One-hour-ahead traffic forecasts with measured uncertainty, comparing a PyTorch network with XGBoost and simple baselines on US highway data.'
 category: Machine learning research
-role: Student researcher
-period: '2026'
-stack: [Python 3.12, PyTorch, XGBoost, scikit-learn, pandas, Streamlit, pytest]
-links:
-  - { label: Read the source, url: 'https://github.com/Ratthabhumi/DeepTraffic/tree/fe120ac5b23392ba268300db2b3a41c2c2440afe' }
+updatedAt: 2026-12-23
+published: true
+featured: true
+order: 3
+tone: white
+card: left
+visual: forecast-week
+sections: [evidence, decisions, flow, gallery, architecture]
+
+implementationStatus: { level: 'yes', note: 'Four models, prediction ranges, a replay app and a CO₂e scenario calculator.' }
+testingStatus: { level: 'yes', note: '69 tests pass on Windows and on Linux.' }
+verificationStatus: { level: 'partly', note: One scoring on a held-out US test year. Nothing is validated for Bangkok. }
+productionReadiness: { level: 'no', note: A research benchmark. The app is not deployed. }
+
+brief:
+  problem: 'A forecast is usually one number, and that number hides how wrong it might be.'
+  contribution: 'I designed the data audit, the time split and the single-use test year, then compared four models.'
+  result: Both trained models halve the error of simple baselines on US highway data. Nothing is validated for Bangkok.
+
+heroImage:
+  src: ../../assets/projects/deeptraffic/app.png
+  alt: 'The DeepTraffic app forecasting 5,890 vehicles for 08:00 on 15 May 2018, with a range from 5,410 to 6,370 and the counted value of 5,433'
+gallery:
+  - src: ../../assets/projects/deeptraffic/app.png
+    alt: 'The DeepTraffic app forecasting 5,890 vehicles for 08:00 on 15 May 2018, with a range from 5,410 to 6,370 and the counted value of 5,433'
+    caption: 'The replay app says on every screen that this is historical US data. This copy was trained again on Linux, so its numbers differ slightly from the published ones.'
+technology: [Python 3.12, PyTorch, XGBoost, scikit-learn, pandas, Streamlit, pytest]
+repositoryLink: https://github.com/Ratthabhumi/DeepTraffic/tree/fe120ac5b23392ba268300db2b3a41c2c2440afe
+otherLinks:
   - { label: See the test results, url: 'https://github.com/Ratthabhumi/DeepTraffic/tree/fe120ac5b23392ba268300db2b3a41c2c2440afe/results' }
   - { label: Read the dataset audit, url: 'https://github.com/Ratthabhumi/DeepTraffic/blob/main/reports/dataset_audit.md' }
-stages:
-  implemented: { level: 'yes', note: 'Four models, prediction ranges, a replay app and a CO₂e scenario calculator.' }
-  tested: { level: 'yes', note: '69 tests pass on Windows and on Linux.' }
-  verified: { level: partly, note: One scoring on a held-out US test year. Nothing is validated for Bangkok. }
-  production: { level: 'no', note: 'A research benchmark. The app is not deployed.' }
+
+metrics:
+  - value: '90.3%'
+    label: 'of 8,665 test hours inside the 90% range'
+    kind: local
+    verification: rerun
+    measuredAt: 2026-12-23
+    source: Committed forecasts scored against a fresh UCI download
+    url: https://github.com/Ratthabhumi/DeepTraffic/tree/fe120ac5b23392ba268300db2b3a41c2c2440afe/results
+  - value: '152'
+    label: 'vehicles per hour, the average error. The best simple baseline has 288'
+    kind: local
+    verification: rerun
+    measuredAt: 2026-12-23
+    source: Committed forecasts scored against a fresh UCI download
+    url: https://github.com/Ratthabhumi/DeepTraffic/tree/fe120ac5b23392ba268300db2b3a41c2c2440afe/results
+  - value: '69 of 69'
+    label: automated tests passed
+    kind: local
+    verification: rerun
+    measuredAt: 2026-12-23
+    source: 'Test suite in the repository, on Linux'
+    url: https://github.com/Ratthabhumi/DeepTraffic/tree/fe120ac5b23392ba268300db2b3a41c2c2440afe/tests
+
+evidence:
+  - claim: The data is what it says
+    check: SHA-256 of a fresh download from UCI
+    result: Matches the audited file
+    kind: local
+    verification: rerun
+    measuredAt: 2026-12-23
+    source: reports/dataset_audit.md
+    url: https://github.com/Ratthabhumi/DeepTraffic/blob/main/reports/dataset_audit.md
+  - claim: The code works
+    check: '69 automated tests on Linux'
+    result: '69 passed'
+    kind: local
+    verification: rerun
+    measuredAt: 2026-12-23
+    source: Test suite in the repository
+    url: https://github.com/Ratthabhumi/DeepTraffic/tree/fe120ac5b23392ba268300db2b3a41c2c2440afe/tests
+  - claim: The published score is right
+    check: Committed forecasts scored again on the fresh data
+    result: 'Same result: 152.0 error, 90.3% in range'
+    kind: local
+    verification: rerun
+    measuredAt: 2026-12-23
+    source: results/ in the repository
+    url: https://github.com/Ratthabhumi/DeepTraffic/tree/fe120ac5b23392ba268300db2b3a41c2c2440afe/results
+  - claim: Training again gives the same model
+    check: Retrain from scratch on Linux
+    result: 'Close, not identical: 151.3 error'
+    kind: local
+    verification: rerun
+    measuredAt: 2026-12-23
+    source: 'The project was set up on Windows, and its strict check reports a mismatch on Linux'
+
+decisions:
+  - chose: Split the data by time
+    over: A random split
+    because: 'Neighbouring hours are alike, so a random split would leak the answers.'
+  - chose: 'Open the test year once, after committing every setting'
+    over: Checking the score along the way
+    because: A test that is looked at twice becomes training data.
+  - chose: 'Keep the network, although XGBoost won the test slightly'
+    over: Switching to the test winner
+    because: Switching would mean choosing a model on test data.
+  - chose: Show no forecast when a past hour is missing
+    over: Filling the gap with a guess
+    because: 'A confident number from missing data is worse than none. This happened for 81 of 8,760 hours.'
+
 flow:
   caption: Each step can load only the years it is allowed to see.
   steps:
@@ -24,12 +113,7 @@ flow:
     - { name: Calibrate, detail: Set the range widths on October 2016 to September 2017. }
     - { name: Freeze, detail: Commit the code and settings before the test year is opened. }
     - { name: Test once, detail: 'Score 8,665 hours from October 2017 to September 2018.' }
-tone: white
-visual: forecast-week
-brief:
-  problem: A forecast is usually one number, and that number hides how wrong it might be.
-  contribution: I designed the data audit, the time split and the single-use test year, then compared four models.
-  result: Both trained models halve the error of simple baselines on US highway data. Nothing is validated for Bangkok.
+
 architecture:
   caption: Data moves one way in time. No step can load a year it should not see.
   columns:
@@ -40,7 +124,7 @@ architecture:
     - name: Models
       parts:
         - { name: Two baselines, detail: Historical average and same hour last week }
-        - { name: XGBoost, detail: 18 settings tried }
+        - { name: XGBoost, detail: '18 settings tried' }
         - { name: PyTorch network, detail: '41 inputs, layers of 128 and 64' }
     - name: Range
       parts:
@@ -50,15 +134,13 @@ architecture:
       parts:
         - { name: Replay, detail: 'Forecast, range and what was really counted' }
         - { name: No forecast, detail: Shown when a needed past hour is missing, check: true }
-evidence:
-  - { claim: The data is what it says, check: SHA-256 of a fresh download from UCI, result: Matches the audited file, url: 'https://github.com/Ratthabhumi/DeepTraffic/blob/main/reports/dataset_audit.md' }
-  - { claim: The code works, check: '69 automated tests, rerun on Linux on 23 December 2026', result: 69 passed }
-  - { claim: The published score is right, check: Committed forecasts scored again on the fresh data, result: 'Same result: 152.0 error, 90.3% in range', url: 'https://github.com/Ratthabhumi/DeepTraffic/tree/fe120ac5b23392ba268300db2b3a41c2c2440afe/results' }
-  - { claim: It would work in Bangkok, check: No local data exists yet, result: Not claimed }
-shots:
-  - src: ../../assets/deeptraffic/app.png
-    alt: The DeepTraffic app forecasting 5,890 vehicles for 08:00 on 15 May 2018, with a range from 5,410 to 6,370 and the counted value of 5,433
-    caption: The replay app says on every screen that this is historical US data.
+
+limitations:
+  - The data covers one direction of one US highway station. Nothing here applies to KMITL or Lat Krabang without local data.
+  - 'Average coverage hides weak spots. It falls to 84.1% in December and 80.3% on US federal holidays. The best month, August, reaches 94.7%.'
+  - 'The test year is now used. Any improvement needs new, unseen data for a fair score.'
+  - 'The models know nothing about crashes, roadworks or weather.'
+  - 'User evidence is thin, and the current version of the app has not been tested with anyone.'
 ---
 
 ## Problem
@@ -72,16 +154,6 @@ Forecast hourly volume one hour ahead, attach a 90% range, and test whether that
 ## My contribution
 
 This is my student project, started for KMITL courses in deep learning and sustainability design. It covers the data audit, the evaluation design, the models, the replay app and the written limitations.
-
-## Technical decisions
-
-**The split follows time.** Training, validation, calibration and test are separate periods in order. Later data is dropped when the file is loaded, so a step cannot see a period it should not use.
-
-**The test set was opened once.** All settings were committed first. The PyTorch network had won on validation and was fixed as the app's model. XGBoost then won the test by a small margin. I kept the network, because switching would mean choosing a model on test data.
-
-**Missing input means no forecast.** If any of the three required past volumes is absent, the app says so and shows no number. This happened for 81 of 8,760 hours.
-
-**CO₂e stays separate from the forecast.** The calculator multiplies assumed vehicle counts and distance by published Thai emission factors. The forecast counts US vehicles, so combining the two would describe no real place.
 
 ## Implementation
 
@@ -110,12 +182,8 @@ Test period, 8,665 hours. Volumes are vehicles per hour. MAE is the average size
 
 Both trained models cut the average error of the best simple baseline by about half. The network shows no advantage over XGBoost here.
 
-## Limitations
-
-- The data covers one direction of one US highway station. Nothing here applies to KMITL or Lat Krabang without local data.
-- Average coverage hides weak spots. It falls to 84.1% in December and 80.3% on US federal holidays. The best month, August, reaches 94.7%.
-- The test year is now used. Any improvement needs new, unseen data for a fair score.
-- The models know nothing about crashes, roadworks or weather.
-- User evidence is thin, and the current version of the app has not been tested with anyone.
-
 The dataset is Hogue, J. (2019), [Metro Interstate Traffic Volume](https://doi.org/10.24432/C5X60B), UCI Machine Learning Repository, CC BY 4.0.
+
+## CO₂e is kept apart
+
+The app also has a CO₂e calculator. It multiplies assumed vehicle counts and distance by published Thai emission factors. The forecast counts US vehicles, so combining the two would describe no real place.

@@ -6,8 +6,10 @@ import ImportTwice from './visuals/ImportTwice.astro';
 
 interface Props {
   name: 'ocr-scan' | 'approval-gate' | 'forecast-week' | 'import-twice';
+  /** A small version for the project list, if the diagram has one. */
+  compact?: boolean;
 }
 const Picked = { 'ocr-scan': OcrScan, 'approval-gate': ApprovalGate, 'forecast-week': ForecastWeek, 'import-twice': ImportTwice }[Astro.props.name];
 ---
 
-<Picked />
+<Picked compact={Astro.props.compact} />

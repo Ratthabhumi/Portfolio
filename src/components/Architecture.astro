@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-type Props = CollectionEntry<'projects'>['data']['architecture'];
+type Props = NonNullable<CollectionEntry<'projects'>['data']['architecture']>;
 const { caption, columns } = Astro.props;
 ---
 

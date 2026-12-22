@@ -1,0 +1,168 @@
+{
+ "note": "The synthetic report imported into a running EIMS on 23 December 2026. No real machine.",
+ "computer": "DEMO-PC-07",
+ "events": [
+  {
+   "event_id": 7036,
+   "provider": "Service Control Manager",
+   "severity": "Error",
+   "channel": "System",
+   "record_id": 1000,
+   "occurrence_time": "2026-12-20T06:00:00",
+   "message": "The Print Spooler service terminated unexpectedly. It has done this 3 time(s)."
+  },
+  {
+   "event_id": 41,
+   "provider": "Microsoft-Windows-Kernel-Power",
+   "severity": "Critical",
+   "channel": "System",
+   "record_id": 1001,
+   "occurrence_time": "2026-12-20T06:17:00",
+   "message": "The system has rebooted without cleanly shutting down first."
+  },
+  {
+   "event_id": 7,
+   "provider": "disk",
+   "severity": "Error",
+   "channel": "System",
+   "record_id": 1002,
+   "occurrence_time": "2026-12-20T06:34:00",
+   "message": "The device, \\Device\\Harddisk1\\DR1, has a bad block."
+  },
+  {
+   "event_id": 153,
+   "provider": "disk",
+   "severity": "Warning",
+   "channel": "System",
+   "record_id": 1003,
+   "occurrence_time": "2026-12-20T07:51:00",
+   "message": "The IO operation at logical block address 0x1a2b for Disk 1 was retried."
+  },
+  {
+   "event_id": 1000,
+   "provider": "Application Error",
+   "severity": "Error",
+   "channel": "Application",
+   "record_id": 1004,
+   "occurrence_time": "2026-12-20T07:08:00",
+   "message": "Faulting application name: demo-agent.exe, version 1.0.0.0."
+  },
+  {
+   "event_id": 1014,
+   "provider": "Microsoft-Windows-DNS-Client",
+   "severity": "Warning",
+   "channel": "System",
+   "record_id": 1005,
+   "occurrence_time": "2026-12-20T07:25:00",
+   "message": "Name resolution for the name example.test timed out."
+  },
+  {
+   "event_id": 7036,
+   "provider": "Service Control Manager",
+   "severity": "Error",
+   "channel": "System",
+   "record_id": 1006,
+   "occurrence_time": "2026-12-20T08:42:00",
+   "message": "The Print Spooler service terminated unexpectedly. It has done this 3 time(s)."
+  },
+  {
+   "event_id": 41,
+   "provider": "Microsoft-Windows-Kernel-Power",
+   "severity": "Critical",
+   "channel": "System",
+   "record_id": 1007,
+   "occurrence_time": "2026-12-20T08:59:00",
+   "message": "The system has rebooted without cleanly shutting down first."
+  },
+  {
+   "event_id": 7,
+   "provider": "disk",
+   "severity": "Error",
+   "channel": "System",
+   "record_id": 1008,
+   "occurrence_time": "2026-12-20T08:16:00",
+   "message": "The device, \\Device\\Harddisk1\\DR1, has a bad block."
+  },
+  {
+   "event_id": 153,
+   "provider": "disk",
+   "severity": "Warning",
+   "channel": "System",
+   "record_id": 1009,
+   "occurrence_time": "2026-12-20T09:33:00",
+   "message": "The IO operation at logical block address 0x1a2b for Disk 1 was retried."
+  },
+  {
+   "event_id": 1000,
+   "provider": "Application Error",
+   "severity": "Error",
+   "channel": "Application",
+   "record_id": 1010,
+   "occurrence_time": "2026-12-20T09:50:00",
+   "message": "Faulting application name: demo-agent.exe, version 1.0.0.0."
+  },
+  {
+   "event_id": 1014,
+   "provider": "Microsoft-Windows-DNS-Client",
+   "severity": "Warning",
+   "channel": "System",
+   "record_id": 1011,
+   "occurrence_time": "2026-12-20T09:07:00",
+   "message": "Name resolution for the name example.test timed out."
+  },
+  {
+   "event_id": 7036,
+   "provider": "Service Control Manager",
+   "severity": "Error",
+   "channel": "System",
+   "record_id": 1012,
+   "occurrence_time": "2026-12-20T10:24:00",
+   "message": "The Print Spooler service terminated unexpectedly. It has done this 3 time(s)."
+  },
+  {
+   "event_id": 41,
+   "provider": "Microsoft-Windows-Kernel-Power",
+   "severity": "Critical",
+   "channel": "System",
+   "record_id": 1013,
+   "occurrence_time": "2026-12-20T10:41:00",
+   "message": "The system has rebooted without cleanly shutting down first."
+  },
+  {
+   "event_id": 7,
+   "provider": "disk",
+   "severity": "Error",
+   "channel": "System",
+   "record_id": 1014,
+   "occurrence_time": "2026-12-20T10:58:00",
+   "message": "The device, \\Device\\Harddisk1\\DR1, has a bad block."
+  },
+  {
+   "event_id": 153,
+   "provider": "disk",
+   "severity": "Warning",
+   "channel": "System",
+   "record_id": 1015,
+   "occurrence_time": "2026-12-20T11:15:00",
+   "message": "The IO operation at logical block address 0x1a2b for Disk 1 was retried."
+  },
+  {
+   "event_id": 1000,
+   "provider": "Application Error",
+   "severity": "Error",
+   "channel": "Application",
+   "record_id": 1016,
+   "occurrence_time": "2026-12-20T11:32:00",
+   "message": "Faulting application name: demo-agent.exe, version 1.0.0.0."
+  },
+  {
+   "event_id": 1014,
+   "provider": "Microsoft-Windows-DNS-Client",
+   "severity": "Warning",
+   "channel": "System",
+   "record_id": 1017,
+   "occurrence_time": "2026-12-20T11:49:00",
+   "message": "Name resolution for the name example.test timed out."
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+---
+import LabDemo from './LabDemo.astro';
+import data from '../../data/lab/deeptraffic.json';
+const steps = [
+  { name: 'History', say: 'Choose an hour. The model sees only what was counted before it, and so do you. Make your own guess.' },
+  { name: 'Forecast', say: 'The network gives a number and a range that should hold nine times out of ten.' },
+  { name: 'Actual', say: 'This is what the road sensor counted.' },
+  { name: 'Evaluation', say: 'One hour proves little. Here is the whole day, then the whole test year.' },
+];
+---
+
+<LabDemo id="deeptraffic" title="Can you beat the forecast?" steps={steps} note="Published forecasts and real counts from highway I-94 in Minnesota, USA (UCI, CC BY 4.0). Historical data, not live traffic and not Bangkok.">
+  <div class="lab-traffic" id="dt" data-days={JSON.stringify(data.days)}>
+    <div class="controls needs-js" data-on="0 1 2 3">
+      <fieldset class="choices inline"><legend>Day</legend>
+        {data.days.map((d, i) => <label><input type="radio" name="dt-day" value={i} checked={i === 0} /><span><strong>{d.label}</strong>{new Date(d.date).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' })}</span></label>)}
+      </fieldset>
+      <p class="field"><label for="dt-hour">Hour to forecast: <output id="dt-hour-out" for="dt-hour">08:00</output></label><input id="dt-hour" type="range" min="1" max="23" value="8" /></p>
+    </div>
+    <svg id="dt-chart" viewBox="0 0 720 300" role="img" aria-label="Vehicles counted per hour" data-on="0 1 2 3"></svg>
+    <ul class="facts" data-on="0"><li><b id="dt-h1"></b>one hour before</li><li><b id="dt-h24"></b>the day before</li><li><b id="dt-h168"></b>the week before</li></ul>
+    <p class="field needs-js" data-on="0"><label for="dt-guess">Your guess: <output id="dt-guess-out" for="dt-guess"></output> vehicles</label><input id="dt-guess" type="range" min="0" max="7000" step="50" /></p>
+    <p class="verdict" id="dt-forecast" data-on="1"></p>
+    <p class="verdict" id="dt-actual" data-on="2"></p>
+    <p class="verdict" id="dt-eval" data-on="3"></p>
+  </div>
+</LabDemo>

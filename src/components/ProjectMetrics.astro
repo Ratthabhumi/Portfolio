@@ -1,0 +1,16 @@
+---
+import { kinds, showDate, verifications, type Project } from '../data/projects';
+interface Props {
+  metrics: Project['data']['metrics'];
+}
+---
+
+<ul class="metrics">
+  {Astro.props.metrics.map((m) => (
+    <li>
+      <strong class="display">{m.value}</strong>
+      <span>{m.label}</span>
+      <small>{kinds[m.kind]}, {showDate(m.measuredAt)}, {verifications[m.verification]}. {m.url ? <a href={m.url}>{m.source}</a> : m.source}</small>
+    </li>
+  ))}
+</ul>

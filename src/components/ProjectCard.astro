@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import StatusDisplay from './StatusDisplay.astro';
+import Visual from './Visual.astro';
+import { url } from '../data/profile';
+import { showDate, type Project } from '../data/projects';
+interface Props {
+  project: Project;
+}
+const { id, data } = Astro.props.project;
+// A wide card has room for the diagram. The others show a screenshot when there is one.
+const diagram = data.visual && (data.card === 'wide' || !data.heroImage);
+---
+
+<li class={`tone-${data.tone} card-${data.card}`}>
+  <a href={url(`projects/${id}/`)}>
+    <div class="index-text">
+      <p>{data.category}, updated {showDate(data.updatedAt)}</p>
+      <h2 class="display">{data.title}</h2>
+      <p>{data.summary}</p>
+      <StatusDisplay data={data} short />
+    </div>
+    {diagram ? <div class="index-visual" aria-hidden="true"><Visual name={data.visual!} compact /></div>
+      : data.heroImage && <div class="index-shot"><Image src={data.heroImage.src} alt="" widths={[480, 900, 1300]} sizes="(min-width: 60rem) 50vw, 92vw" /></div>}
+  </a>
+</li>
