@@ -1,0 +1,16 @@
+---
+import type { Project } from '../data/projects';
+interface Props {
+  decisions: Project['data']['decisions'];
+}
+---
+
+<ol class="decisions">
+  {Astro.props.decisions.map((d) => (
+    <li>
+      <h3>{d.chose}</h3>
+      <p class="over"><span>Instead of</span> {d.over}</p>
+      <p>{d.because}</p>
+    </li>
+  ))}
+</ol>

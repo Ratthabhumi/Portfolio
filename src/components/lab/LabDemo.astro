@@ -1,0 +1,36 @@
+---
+/** The frame around one demonstration: steps on the left, the working area on the right. */
+import { url } from '../../data/profile';
+interface Props {
+  id: string;
+  title: string;
+  steps: { name: string; say: string }[];
+  /** What is real here and what is not. Shown under every demonstration. */
+  note: string;
+}
+const { id, title, steps, note } = Astro.props;
+---
+
+<div class="demo" id={`lab-${id}`} role="tabpanel" aria-labelledby={`tab-${id}`} data-demo={id}>
+  <h3 class="demo-title">{title}</h3>
+  <ol class="demo-steps needs-js">
+    {steps.map((s, i) => (
+      <li><button type="button" data-go={i} aria-current={i === 0 ? 'step' : undefined}><b>{i + 1}</b> {s.name}</button></li>
+    ))}
+  </ol>
+  <div class="demo-stage">
+    {steps.map((s, i) => (
+      <div data-step={i}>
+        <h4>{s.name}</h4>
+        <p class="say">{s.say}</p>
+      </div>
+    ))}
+    <slot />
+    <div class="demo-nav needs-js">
+      <button type="button" class="button plain" data-prev>Back</button>
+      <button type="button" class="button" data-next>Next step</button>
+      <span class="visually-hidden" role="status" data-status></span>
+    </div>
+  </div>
+  <p class="demo-note">{note} <a href={url(`projects/${id}/`)}>Read the case study</a></p>
+</div>

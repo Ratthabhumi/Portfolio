@@ -1,50 +1,52 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Level from '../components/Level.astro';
 import Visual from '../components/Visual.astro';
+import Lab from '../components/lab/Lab.astro';
 import Reach from '../components/Reach.astro';
 import portrait from '../assets/people/portrait.png';
 import { profile, url } from '../data/profile';
+import { getProjects, statuses } from '../data/projects';
 
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const stages = [
-  ['implemented', 'Implemented'],
-  ['tested', 'Tested'],
-  ['verified', 'Verified in real use'],
-  ['production', 'Production-ready'],
-] as const;
-const skills = [
+const projects = await getProjects();
+const featured = projects.filter((p) => p.data.featured);
+const skills: { name: string; tools: string; seen: string[]; also?: string }[] = [
   { name: 'Backend and data', tools: 'Python, FastAPI, PostgreSQL, Redis', seen: ['ocr-center', 'eims'] },
   { name: 'Machine learning', tools: 'PyTorch, XGBoost, scikit-learn, Tesseract', seen: ['deeptraffic', 'ocr-center'] },
   { name: 'Agents', tools: 'MCP, Node.js, Windows sandboxing', seen: ['chat-hand', 'ocr-center'] },
   { name: 'Infrastructure', tools: 'Docker Compose, Windows Server, Cisco Catalyst', seen: ['eims'], also: 'my placement at Kanematsu Electronics' },
 ];
-const title = (id: string) => projects.find((p) => p.id === id)!.data.title;
+const title = (id: string) => projects.find((p) => p.id === id)?.data.title;
 ---
 
 <Base description="Ratthabhumi Peansukmanee, Computer Engineering student at KMITL. Backend, document AI, agent infrastructure and machine learning, with evidence for each claim." tone="royal">
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="wrap">
-      <h1 class="display"><span>I build</span> <span>systems.</span> <span>I prove</span> <span>they work.</span></h1>
+      <h1 class="display"><span>I build</span> <span>systems.</span> <span><mark>I prove</mark></span> <span>they work.</span></h1>
+      <Image class="portrait" src={portrait} alt="Ratthabhumi Peansukmanee in a black shirt and a red tie" widths={[480, 800, 1100]} sizes="(min-width: 60rem) 44vw, 60vw" quality={78} loading="eager" fetchpriority="high" />
+      <p class="who"><strong>Ratthabhumi Peansukmanee</strong> <span lang="th">{profile.nameThai}</span> <span>Computer Engineering student at KMITL, Bangkok</span></p>
       <div class="hero-text">
-        <p class="lede">
-          I'm Ratthabhumi Peansukmanee (<span lang="th">{profile.nameThai}</span>), a Computer Engineering student at KMITL in
-          Bangkok. I work on backend systems, document AI, agent infrastructure and machine learning.
-        </p>
+        <p class="lede">I work on backend systems, document AI, agent infrastructure and machine learning.</p>
         <p class="actions">
           <a class="button" href="#work">See the projects</a>
+          <button type="button" class="button plain needs-js" id="check-page">Check this page</button>
           {profile.cv && <a class="button plain" href={url(profile.cv)}>Download CV</a>}
         </p>
       </div>
-      <Image class="portrait" src={portrait} alt="Ratthabhumi Peansukmanee in a black shirt and a red tie" widths={[480, 800, 1100]} sizes="(min-width: 60rem) 44vw, 80vw" quality={78} loading="eager" fetchpriority="high" />
     </div>
   </section>
-  <p class="legend"><span class="wrap"><i aria-hidden="true"></i>On this site, red marks the point where the work gets checked.</span></p>
+  <div class="legend">
+    <div class="wrap">
+      <p id="check-say"><i aria-hidden="true"></i>On this site, red marks the point where work gets checked.</p>
+      <ul id="check-results" aria-live="polite"></ul>
+    </div>
+  </div>
+
+  <Lab />
 
   <div id="work">
-    {projects.map(({ id, data }) => (
+    {featured.map(({ id, data }) => (
       <article class={`feature tone-${data.tone} f-${id}`}>
         <div class="wrap">
           <header>
@@ -54,11 +56,12 @@ const title = (id: string) => projects.find((p) => p.id === id)!.data.title;
               <p>{data.brief.result}</p>
               <p class="go">
                 <a href={url(`projects/${id}/`)}>Read the {data.title} case study</a>
-                {id === 'ocr-center' && <a href={data.links[0].url}>Try the live demo</a>}
+                {data.demoLink && <a href={data.demoLink.url}>Try the live demo</a>}
               </p>
             </div>
           </header>
-          {data.visual && <Visual name={data.visual} />}
+          {data.visual && (data.homeShows === 'visual' || !data.heroImage) ? <Visual name={data.visual} />
+            : data.heroImage && <Image class="feature-shot" src={data.heroImage.src} alt={data.heroImage.alt} widths={[600, 1100, 1800]} sizes="(min-width: 80rem) 78rem, 92vw" />}
         </div>
       </article>
     ))}
@@ -67,13 +70,13 @@ const title = (id: string) => projects.find((p) => p.id === id)!.data.title;
   <section class="ledger wrap" aria-labelledby="ledger-h">
     <h2 id="ledger-h" class="display">How far each one has really gone</h2>
     <table>
-      <thead><tr><th scope="col">Project</th>{stages.map(([, label]) => <th scope="col">{label}</th>)}</tr></thead>
+      <thead><tr><th scope="col">Project</th>{statuses.map(([, label]) => <th scope="col">{label}</th>)}</tr></thead>
       <tbody>
         {projects.map((p) => (
           <tr>
             <th scope="row"><a href={url(`projects/${p.id}/`)}>{p.data.title}</a></th>
-            {stages.map(([key, label]) => (
-              <td data-label={label}><Level level={p.data.stages[key].level} /><span>{p.data.stages[key].note}</span></td>
+            {statuses.map(([key, label]) => (
+              <td data-label={label}><Level level={p.data[key].level} /><span>{p.data[key].note}</span></td>
             ))}
           </tr>
         ))}
@@ -88,10 +91,14 @@ const title = (id: string) => projects.find((p) => p.id === id)!.data.title;
         <div>
           <dt>{s.name}</dt>
           <dd>{s.tools}</dd>
-          <dd class="seen">Used in {s.seen.map((id, i) => <>{i > 0 && ' and '}<a href={url(`projects/${id}/`)}>{title(id)}</a></>)}{'also' in s && ` and ${s.also}`}</dd>
+          <dd class="seen">{(s.seen.some(title) || s.also) && 'Used in '}{s.seen.filter(title).map((id, i) => <>{i > 0 && ' and '}<a href={url(`projects/${id}/`)}>{title(id)}</a></>)}{s.also && `${s.seen.some(title) ? ' and ' : ''}${s.also}`}</dd>
         </div>
       ))}
     </dl>
   </section>
   <Reach />
 </Base>
+
+<script>
+  import '../scripts/check-page';
+</script>

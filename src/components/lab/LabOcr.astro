@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import LabDemo from './LabDemo.astro';
+import page from '../../assets/projects/ocr-center/invoice-half-size.png';
+import data from '../../data/lab/ocr.json';
+
+const steps = [
+  { name: 'Original', say: 'A synthetic invoice, saved at half size so it is harder to read. OCR_Center stores this file and never changes it.' },
+  { name: 'Read', say: 'The engine returned 12 lines, each with a confidence score. You cannot read everything by hand, so choose which lines a person should check.' },
+  { name: 'Correct', say: 'Five lines were wrong. Compare each one with the page and fix it.' },
+  { name: 'Result', say: "Your correction is stored beside the machine's reading. Neither one replaces the other." },
+];
+const wrong = data.lines.flatMap((l, i) => (l.text === l.truth ? [] : [{ ...l, i }]));
+const thai = (s: string) => (/[\u0E00-\u0E7F]/.test(s) ? 'th' : undefined);
+---
+
+<LabDemo id="ocr-center" title="Can you trust a confidence score?" steps={steps} note="Real OCR_Center output for a synthetic invoice, 23 December 2026. OCR_Center saves corrections page by page. They are split by line here.">
+  <div class="lab-ocr">
+    <div class="scan-page" data-on="0 1 2">
+      <Image src={page} alt="A blurry synthetic invoice in Thai and English" widths={[560]} sizes="560px" quality={70} />
+      {data.lines.map((l, i) => (
+        <i data-box={i} data-on="1 2" aria-hidden="true" style={`left:${l.box[0]}%;top:${l.box[1]}%;width:${l.box[2]}%;height:${l.box[3]}%`}></i>
+      ))}
+    </div>
+    <div data-on="1">
+      <p class="field needs-js">
+        <label for="ocr-cut">Send lines scoring under <output id="ocr-cut-out" for="ocr-cut">92</output> to a person</label>
+        <input id="ocr-cut" type="range" min="88" max="97" step="0.5" value="92" />
+      </p>
+      <p class="verdict needs-js" id="ocr-verdict" aria-live="polite"></p>
+      <ol class="lab-lines">
+        {data.lines.map((l, i) => (
+          <li data-line={i} data-score={l.score} data-wrong={l.text !== l.truth ? '' : undefined}><span lang={thai(l.text)}>{l.text}</span><b>{l.score.toFixed(1)}</b></li>
+        ))}
+      </ol>
+    </div>
+    <div data-on="2" class="lab-fix">
+      {wrong.map((l) => (
+        <p class="fix">
+          <label for={`fix-${l.i}`}>Read as <q lang={thai(l.text)}>{l.text}</q>, score {l.score.toFixed(1)}</label>
+          <input id={`fix-${l.i}`} data-fix={l.i} data-truth={l.truth} lang={thai(l.truth)} value={l.text} autocomplete="off" spellcheck="false" />
+          <span class="fix-state" aria-live="polite"></span>
+        </p>
+      ))}
+      <button type="button" class="textlink needs-js" id="ocr-fill">Fill in what the page says</button>
+    </div>
+  </div>
+  <div data-on="3" class="lab-two">
+    <div><h5>Machine reading</h5><pre tabindex="0" aria-label="Machine reading" id="ocr-machine">{data.lines.map((l) => l.text).join('\n')}</pre></div>
+    <div><h5>Correction by a person</h5><pre tabindex="0" aria-label="Correction by a person" id="ocr-human">No correction yet.</pre></div>
+    <p class="verdict needs-js" id="ocr-kept"></p>
+  </div>
+</LabDemo>
