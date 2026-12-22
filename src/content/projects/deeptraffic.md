@@ -13,7 +13,7 @@ links:
   - { label: Read the dataset audit, url: 'https://github.com/Ratthabhumi/DeepTraffic/blob/main/reports/dataset_audit.md' }
 stages:
   implemented: { level: 'yes', note: 'Four models, prediction ranges, a replay app and a CO₂e scenario calculator.' }
-  tested: { level: 'yes', note: '69 tests passed in a clean Windows install, per the release audit.' }
+  tested: { level: 'yes', note: '69 tests pass on Windows and on Linux.' }
   verified: { level: partly, note: One scoring on a held-out US test year. Nothing is validated for Bangkok. }
   production: { level: 'no', note: 'A research benchmark. The app is not deployed.' }
 flow:
@@ -24,7 +24,41 @@ flow:
     - { name: Calibrate, detail: Set the range widths on October 2016 to September 2017. }
     - { name: Freeze, detail: Commit the code and settings before the test year is opened. }
     - { name: Test once, detail: 'Score 8,665 hours from October 2017 to September 2018.' }
-chart: deeptraffic-coverage
+tone: white
+visual: forecast-week
+brief:
+  problem: A forecast is usually one number, and that number hides how wrong it might be.
+  contribution: I designed the data audit, the time split and the single-use test year, then compared four models.
+  result: Both trained models halve the error of simple baselines on US highway data. Nothing is validated for Bangkok.
+architecture:
+  caption: Data moves one way in time. No step can load a year it should not see.
+  columns:
+    - name: Data
+      parts:
+        - { name: Public I-94 counts, detail: '48,204 hourly rows from UCI, Minnesota, USA' }
+        - { name: Checksum and audit, detail: Stops if the file is not the audited one, check: true }
+    - name: Models
+      parts:
+        - { name: Two baselines, detail: Historical average and same hour last week }
+        - { name: XGBoost, detail: 18 settings tried }
+        - { name: PyTorch network, detail: '41 inputs, layers of 128 and 64' }
+    - name: Range
+      parts:
+        - { name: Calibration year, detail: Sets a width for each hour of the day }
+        - { name: Test year, detail: Opened once after the settings were committed, check: true }
+    - name: App
+      parts:
+        - { name: Replay, detail: 'Forecast, range and what was really counted' }
+        - { name: No forecast, detail: Shown when a needed past hour is missing, check: true }
+evidence:
+  - { claim: The data is what it says, check: SHA-256 of a fresh download from UCI, result: Matches the audited file, url: 'https://github.com/Ratthabhumi/DeepTraffic/blob/main/reports/dataset_audit.md' }
+  - { claim: The code works, check: '69 automated tests, rerun on Linux on 23 December 2026', result: 69 passed }
+  - { claim: The published score is right, check: Committed forecasts scored again on the fresh data, result: 'Same result: 152.0 error, 90.3% in range', url: 'https://github.com/Ratthabhumi/DeepTraffic/tree/fe120ac5b23392ba268300db2b3a41c2c2440afe/results' }
+  - { claim: It would work in Bangkok, check: No local data exists yet, result: Not claimed }
+shots:
+  - src: ../../assets/deeptraffic/app.png
+    alt: The DeepTraffic app forecasting 5,890 vehicles for 08:00 on 15 May 2018, with a range from 5,410 to 6,370 and the counted value of 5,433
+    caption: The replay app says on every screen that this is historical US data.
 ---
 
 ## Problem
@@ -57,7 +91,9 @@ The ranges use split conformal prediction, with a width for each hour of the day
 
 ## Testing and verification
 
-- The project's release audit records 69 passing tests in a clean Windows environment, and committed results that reproduce.
+- 69 tests pass, both in the project's clean Windows install and in a separate Linux run on 23 December 2026.
+- Scoring the committed forecasts against a fresh copy of the public data gives the published network results again: an average error of 152.0 and 90.3% inside the range.
+- Training from scratch on Linux gives close but not identical numbers: an average error of 151.3 instead of 152.0.
 - The dataset is pinned by SHA-256, and the audit script stops if the file differs.
 - The two trained models were compared by resampling whole weeks, because neighbouring hours are not independent.
 
@@ -77,7 +113,7 @@ Both trained models cut the average error of the best simple baseline by about h
 ## Limitations
 
 - The data covers one direction of one US highway station. Nothing here applies to KMITL or Lat Krabang without local data.
-- Average coverage hides weak spots. It falls to 84.1% in December and 80.3% on US federal holidays.
+- Average coverage hides weak spots. It falls to 84.1% in December and 80.3% on US federal holidays. The best month, August, reaches 94.7%.
 - The test year is now used. Any improvement needs new, unseen data for a fair score.
 - The models know nothing about crashes, roadworks or weather.
 - User evidence is thin, and the current version of the app has not been tested with anyone.

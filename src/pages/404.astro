@@ -1,11 +1,14 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import chibi from '../assets/people/chibi-thinking.png';
 import { url } from '../data/profile';
 ---
 
-<Base title="Page not found" description="This page does not exist." noindex>
-  <header class="page-head"><div class="wrap">
-    <h1>Page not found</h1>
+<Base title="Page not found" description="This page does not exist." noindex tone="royal">
+  <header class="page-head lost tone-royal"><div class="wrap">
+    <h1 class="display">No evidence of this page.</h1>
     <p class="lede">The address may have changed. Start again from the <a href={url('projects/')}>project list</a>.</p>
+    <Image src={chibi} alt="" width={258} class="chibi" loading="eager" />
   </div></header>
 </Base>

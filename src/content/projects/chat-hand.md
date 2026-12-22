@@ -23,6 +23,37 @@ flow:
     - { name: Execute, detail: A coding agent runs in a new sandbox that reaches only that project. }
     - { name: Verify, detail: The control plane checks what changed. }
     - { name: Report, detail: The result returns to the chat and the audit log keeps the record. }
+tone: ink
+visual: approval-gate
+brief:
+  problem: A coding agent runs with all of my rights on the PC, so one wrong instruction can touch the wrong project.
+  contribution: I defined the rules, the approval model and each milestone. AI tools wrote the code under my review.
+  result: A private prototype I use myself. Real ChatGPT jobs run in a sandbox, and stop when I withdraw approval.
+architecture:
+  caption: ChatGPT never touches the PC directly. Every job passes one point that I control.
+  columns:
+    - name: Outside
+      parts:
+        - { name: ChatGPT, detail: Asks through 19 MCP tools }
+        - { name: Outbound tunnel, detail: No open port on the PC }
+    - name: Control plane
+      parts:
+        - { name: Project profiles, detail: 'Which agents, folders and internet access each project allows' }
+        - { name: Local approval, detail: Typed on the PC and tied to a hash of the exact request, check: true }
+        - { name: Change check, detail: Compares what the job changed, check: true }
+    - name: Sandbox
+      parts:
+        - { name: Windows AppContainer, detail: Created for one job by a small C# launcher }
+        - { name: Coding agent, detail: Claude Code or OpenCode }
+        - { name: One project folder, detail: Nothing else is reachable }
+    - name: Record
+      parts:
+        - { name: Audit log, detail: 'Chained by hash, so later edits show', check: true }
+evidence:
+  - { claim: Grants stay inside their limits, check: Grant test suite, result: 30 of 30 passed }
+  - { claim: The sandbox holds with real agents, check: Boundary tests with Claude Code and OpenCode on throwaway projects, result: 38 of 38 and 37 of 37 passed }
+  - { claim: ChatGPT can run a job, check: 'A read-only Claude Code job, started from ChatGPT under a grant', result: Ran and returned its result }
+  - { claim: Withdrawing approval works, check: Revoke every grant and ask again, result: The next job waited for me }
 ---
 
 ## Problem

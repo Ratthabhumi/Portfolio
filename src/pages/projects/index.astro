@@ -1,6 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Level from '../../components/Level.astro';
 import { url } from '../../data/profile';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -18,27 +20,36 @@ const tools = [
 ];
 ---
 
-<Base title="Projects" description="Case studies in document OCR, agent infrastructure, traffic forecasting and infrastructure evidence, each with its tests and limits.">
-  <header class="page-head"><div class="wrap">
-    <h1>Projects</h1>
-    <p class="lede">Each case study covers the problem, my part in it, the decisions, the evidence and what is still missing.</p>
+<Base title="Projects" description="Case studies in document OCR, agent infrastructure, traffic forecasting and infrastructure evidence, each with its tests and limits." tone="royal">
+  <header class="page-head tone-royal"><div class="wrap">
+    <h1 class="display">Projects</h1>
+    <p class="lede">Four case studies. Each covers the problem, my part in it, the design, the evidence and what is still missing.</p>
   </div></header>
-  <div class="wrap">
-    <ul class="index">
-      {projects.map(({ id, data }) => (
-        <li>
-          <h2><a href={url(`projects/${id}/`)}>{data.title}</a></h2>
-          <p>{data.summary}</p>
-          <dl>
-            <div><dt>Area</dt><dd>{data.category}</dd></div>
-            <div><dt>Built with</dt><dd>{data.stack.slice(0, 5).join(', ')}</dd></div>
-          </dl>
-        </li>
-      ))}
-    </ul>
-    <section class="tools" aria-labelledby="tools-h">
-      <h2 id="tools-h">Smaller tools</h2>
-      <ul>{tools.map((t) => <li><h3><a href={t.href}>{t.title}</a></h3><p>{t.text}</p></li>)}</ul>
-    </section>
-  </div>
+  <ul class="index">
+    {projects.map(({ id, data }) => (
+      <li class={`tone-${data.tone}`}>
+        <a href={url(`projects/${id}/`)}>
+          <div class="index-text">
+            <p>{data.category}</p>
+            <h2 class="display">{data.title}</h2>
+            <p>{data.summary}</p>
+            <dl>
+              <div><dt>Tested</dt><dd><Level level={data.stages.tested.level} /></dd></div>
+              <div><dt>Verified in real use</dt><dd><Level level={data.stages.verified.level} /></dd></div>
+              <div><dt>Production-ready</dt><dd><Level level={data.stages.production.level} /></dd></div>
+            </dl>
+          </div>
+          <div class="index-shot">
+            {data.shots[0]
+              ? <Image src={data.shots[0].src} alt="" widths={[480, 900, 1300]} sizes="(min-width: 60rem) 50vw, 92vw" />
+              : <div class="mini-gate" aria-hidden="true"><span>Ask</span><b>Approve</b><span>Run</span></div>}
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <section class="tools wrap" aria-labelledby="tools-h">
+    <h2 id="tools-h" class="display">Smaller tools</h2>
+    <ul>{tools.map((t) => <li><h3><a href={t.href}>{t.title}</a></h3><p>{t.text}</p></li>)}</ul>
+  </section>
 </Base>

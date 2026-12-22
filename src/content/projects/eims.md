@@ -24,6 +24,42 @@ flow:
     - { name: Deduplicate, detail: A SHA-256 fingerprint skips events already stored. }
     - { name: Prioritise, detail: 'The most severe events go first, at most 10 per import.' }
     - { name: Explain, detail: Similar known events are retrieved and a finding is saved for review. }
+tone: sky
+visual: import-twice
+brief:
+  problem: Some Windows machines have no network. When one fails, its evidence stays on it and people write notes by hand.
+  contribution: I built it as my cooperative education project, separate from the infrastructure work at the company.
+  result: A working academic prototype that keeps every finding linked to its event. It was never a production system.
+architecture:
+  caption: The offline machine and the platform never connect. A USB drive is the only link.
+  columns:
+    - name: Offline machine
+      parts:
+        - { name: USB auditor, detail: 'Brings its own Python, installs nothing' }
+        - { name: JSON report, detail: Host details and recent event logs }
+    - name: Import
+      parts:
+        - { name: FastAPI, detail: Validates the report and finds its asset }
+        - { name: SHA-256 fingerprint, detail: Skips events already stored, check: true }
+        - { name: Analyzer, detail: At most 10 new events per import }
+    - name: Storage
+      parts:
+        - { name: PostgreSQL 16, detail: 'Assets, events and findings' }
+        - { name: pgvector, detail: Finds similar known events }
+        - { name: Redis, detail: Cache and queue }
+    - name: Dashboard
+      parts:
+        - { name: Next.js, detail: 'Assets, evidence, search and timeline' }
+        - { name: Link to source, detail: Each finding names its event, check: true }
+evidence:
+  - { claim: Import logic is correct, check: '37 automated tests with a mocked database, rerun on 22 December 2026', result: 37 passed, url: 'https://github.com/Ratthabhumi/EIMS/blob/main/tests/test_sprint13_evidence_ingestion.py' }
+  - { claim: Nothing is stored twice, check: The same synthetic report imported twice into a running copy, result: '18 stored, then 18 skipped' }
+  - { claim: The whole chain works on field data, check: 'One dataset, recorded in the project report and not rerun since', result: '49 events, 10 linked findings' }
+  - { claim: Search is fast enough, check: '90,000 synthetic rows, 30 runs', result: '38 ms median, 62 ms at the 95th percentile', url: 'https://github.com/Ratthabhumi/EIMS/blob/main/docs/BENCHMARK_RESULTS.md' }
+shots:
+  - src: ../../assets/eims/evidence.png
+    alt: The EIMS dashboard showing 18 collected events for a demo computer and a table of ten analysed events with their event ID, provider and severity
+    caption: The dashboard after the synthetic import. Ten findings, each with its event ID and source.
 ---
 
 ## Problem
@@ -56,6 +92,7 @@ The backend is a modular FastAPI application with PostgreSQL, Redis and PgBounce
 
 - **37 ingestion tests** pass. They cover normalising events, deduplication, priority order and links to the source. The database and analyzer are mocked.
 - **One dataset** was followed through the import chain in the project report: 49 stored events, 10 linked findings, a filtered API response and the dashboard view.
+- **A synthetic report** of 18 events was imported twice into a running copy on 23 December 2026. The first import stored 18 and analysed 10. The second stored none and skipped all 18.
 
 ## Results
 
@@ -76,4 +113,5 @@ An early version of that benchmark contained a `TRUNCATE ... CASCADE` that ran a
 - Deduplication works for imports made one after another. Two identical imports at the same moment could both be stored.
 - The stack runs as single instances, with no failover.
 - It is not a certified forensic tool, and its findings are suggestions for a person to check.
-- Sanitized screenshots are not available yet, so none are shown here.
+- For each analysed event, the analyzer tries public web search and translation services. A site that needs evidence to stay inside its network would have to switch that off first.
+- The import run and screenshot on this page use a synthetic report, not a real machine.

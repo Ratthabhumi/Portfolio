@@ -1,18 +1,17 @@
-// Regenerates public/og.png from the headline. Run: npm run og
+// Regenerates public/og.png, the image shown when the site is shared. Run: npm run og
 import { chromium } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
-const font = (subset) =>
-  readFileSync(`node_modules/@fontsource/bai-jamjuree/files/bai-jamjuree-${subset}-600-normal.woff2`).toString('base64');
-const { lines } = JSON.parse(readFileSync('src/data/headline-ocr.json', 'utf8'));
+const base64 = (path) => readFileSync(path).toString('base64');
 
 const html = `<meta charset="utf-8"><style>
-@font-face{font-family:B;src:url(data:font/woff2;base64,${font('latin')});unicode-range:U+0-24F,U+2000-206F}
-@font-face{font-family:B;src:url(data:font/woff2;base64,${font('thai')});unicode-range:U+E00-E7F}
-body{margin:0;width:1200px;height:630px;box-sizing:border-box;padding:78px 64px;background:#fbdde3;color:#1b2a8c;font:600 70px/1.2 B}
-div{display:table;position:relative;border:3px solid #2440e0;padding:4px 16px 8px;margin-bottom:34px;white-space:nowrap}
-small{position:absolute;right:-3px;bottom:100%;background:#2440e0;color:#fff;font-size:19px;line-height:1.3;padding:0 9px}
-</style>${lines.map((l) => `<div>${l.text}<small>${l.confidence}</small></div>`).join('')}`;
+@font-face{font-family:D;src:url(data:font/woff2;base64,${base64('src/assets/fonts/archivo-display.woff2')})}
+body{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;background:#1f3fe0;color:#fff}
+img{position:absolute;right:10px;bottom:0;height:600px}
+h1{position:absolute;left:54px;top:46px;margin:0;font:800 142px/.85 D;letter-spacing:-.012em;word-spacing:.05em;text-transform:uppercase}
+p{position:absolute;left:58px;bottom:44px;margin:0;font:800 34px/1 D}
+</style><img src="data:image/png;base64,${base64('src/assets/people/portrait.png')}">
+<h1>I build<br>systems.<br>I prove<br>they work.</h1><p>Ratthabhumi Peansukmanee</p>`;
 
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined });
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });

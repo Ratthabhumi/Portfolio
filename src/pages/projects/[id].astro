@@ -1,9 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Architecture from '../../components/Architecture.astro';
 import Flow from '../../components/Flow.astro';
 import Level from '../../components/Level.astro';
-import Coverage from '../../components/Coverage.astro';
+import Visual from '../../components/Visual.astro';
 import { url } from '../../data/profile';
 
 export async function getStaticPaths() {
@@ -25,45 +27,79 @@ const stages = [
 ] as const;
 ---
 
-<Base title={data.title} description={data.summary}>
+<Base title={data.title} description={data.summary} tone={data.tone}>
   <article>
-    <header class="page-head"><div class="wrap">
-      <h1>{data.title}</h1>
-      <p class="lede">{data.tagline}</p>
-      <p class="summary">{data.summary}</p>
-      {data.links.length > 0 && (
-        <ul class="links">{data.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>
-      )}
-      {data.accessNote && <p class="summary">{data.accessNote}</p>}
-    </div></header>
+    <header class={`page-head case-head tone-${data.tone}`}>
+      <div class="wrap">
+        <h1 class="display">{data.title}</h1>
+        <p class="lede">{data.tagline}</p>
+        {data.links.length > 0 && <ul class="links">{data.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>}
+        {data.accessNote && <p class="access">{data.accessNote}</p>}
+        {data.visual && <Visual name={data.visual} />}
+      </div>
+    </header>
 
-    <div class="wrap">
-      <dl class="facts">
-        <div><dt>Role</dt><dd>{data.role}</dd></div>
-        <div><dt>Year</dt><dd>{data.period}</dd></div>
-        <div><dt>Built with</dt><dd>{data.stack.join(', ')}</dd></div>
+    <div class="wrap case-body">
+      <dl class="brief">
+        <div><dt>The problem</dt><dd>{data.brief.problem}</dd></div>
+        <div><dt>My part</dt><dd>{data.brief.contribution}</dd></div>
+        <div><dt>Where it stands</dt><dd>{data.brief.result}</dd></div>
       </dl>
 
-      <section aria-labelledby="status-h" class="status">
-        <h2 id="status-h">Current status</h2>
-        <dl>
-          {stages.map(([label, s]) => (
-            <div><dt>{label}</dt><dd><Level level={s.level} /><span>{s.note}</span></dd></div>
+      <section aria-labelledby="flow-h">
+        <h2 id="flow-h" class="display">How it works</h2>
+        <p class="intro">{data.flow.caption}</p>
+        <Flow steps={data.flow.steps} />
+      </section>
+
+      <section aria-labelledby="arch-h">
+        <h2 id="arch-h" class="display">How it is built</h2>
+        <Architecture {...data.architecture} />
+        <p class="stack"><strong>Built with</strong> {data.stack.join(', ')}</p>
+      </section>
+
+      {data.shots.length > 0 && (
+        <section class="shots" aria-label="Screenshots">
+          {data.shots.map((s) => (
+            <figure>
+              <Image src={s.src} alt={s.alt} widths={[600, 1100, 1800]} sizes="(min-width: 80rem) 75rem, 92vw" />
+              <figcaption>{s.caption}</figcaption>
+            </figure>
           ))}
+        </section>
+      )}
+
+      <section aria-labelledby="proof-h">
+        <h2 id="proof-h" class="display">How it was checked</h2>
+        <table class="proof">
+          <thead><tr><th scope="col">Claim</th><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            {data.evidence.map((e) => (
+              <tr>
+                <th scope="row">{e.claim}</th>
+                <td>{e.check}{e.url && <> <a href={e.url} aria-label={`Source for: ${e.claim}`}>Source</a></>}</td>
+                <td class="result">{e.result}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <dl class="status">
+          {stages.map(([label, s]) => <div><dt>{label}</dt><dd><Level level={s.level} /><span>{s.note}</span></dd></div>)}
         </dl>
       </section>
 
-      <Flow {...data.flow} />
-      {data.chart === 'deeptraffic-coverage' && <Coverage />}
-
-      <div class="case">
-        <nav class="toc" aria-label="On this page">
-          <ul>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
-        </nav>
-        <div class="prose"><Content /></div>
-      </div>
-
-      <p class="next">Next project: <a href={url(`projects/${next.id}/`)}>{next.data.title}</a></p>
+      <section aria-labelledby="detail-h">
+        <h2 id="detail-h" class="display">In detail</h2>
+        <div class="case">
+          <nav class="toc" aria-label="In detail">
+            <ul>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+          </nav>
+          <div class="prose"><Content /></div>
+        </div>
+      </section>
     </div>
+    <a class={`next tone-${next.data.tone}`} href={url(`projects/${next.id}/`)}>
+      <span class="wrap"><span>Next project</span><strong class="display">{next.data.title}</strong><span>{next.data.tagline}</span></span>
+    </a>
   </article>
 </Base>

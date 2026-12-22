@@ -1,0 +1,13 @@
+---
+import OcrScan from './visuals/OcrScan.astro';
+import ApprovalGate from './visuals/ApprovalGate.astro';
+import ForecastWeek from './visuals/ForecastWeek.astro';
+import ImportTwice from './visuals/ImportTwice.astro';
+
+interface Props {
+  name: 'ocr-scan' | 'approval-gate' | 'forecast-week' | 'import-twice';
+}
+const Picked = { 'ocr-scan': OcrScan, 'approval-gate': ApprovalGate, 'forecast-week': ForecastWeek, 'import-twice': ImportTwice }[Astro.props.name];
+---
+
+<Picked />

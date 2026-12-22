@@ -17,8 +17,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource/bai-jamjuree": "^5.3.1",
-    "@fontsource/sarabun": "^5.3.1",
+    "@fontsource-variable/anuphan": "^5.3.1",
     "astro": "^7.5.3"
   },
   "devDependencies": {
