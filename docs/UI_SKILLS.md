@@ -81,10 +81,8 @@ Read before installing, at the commits above:
 - The installed files are identical to the reviewed ones.
 - Claude Code 2.1.356 lists all twelve when started in this folder.
 - A fresh copy of the project lists the eleven skills in Git, and all twelve after the `transitions-dev` command. The lock file reports nothing missing.
-- One read-only audit was run with `better-interface` on the Contact page, using its seven helpers. It read `system.md`, changed no file and proposed nothing that conflicts with the design. It found no serious problem and two small ones:
-  - The focus ring of the skip link is royal blue on the royal blue header, so only the link's dark box shows (`global.css`, `:focus-visible` and `.skip`).
-  - Hover styles on the contact links also apply on touch screens, where they can stay on after a tap (`global.css`, `.reach li a:hover`).
+- One read-only audit was run with `better-interface` on the Contact page, using its seven helpers. It read `system.md`, changed no file and proposed nothing that conflicts with the design. It found no serious problem and two small ones, both fixed afterwards:
+  - The focus ring of the skip link was royal blue on the royal blue header. It is now white, inside the link's dark box.
+  - The hover color of the contact links also applied on touch screens, where it stayed on after a tap. It now needs a pointer that can hover.
 
-  Both are recorded here and not fixed, because the setup was not allowed to change the site.
-
-The skills have not been used for a real change to the site yet, and one audit does not prove that Claude picks the right skill every time. Name the skill you want.
+These two small fixes are the only site changes that came from the skills so far, and one audit does not prove that Claude picks the right skill every time. Name the skill you want.
