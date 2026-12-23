@@ -8,8 +8,6 @@ playwright-report/
 .DS_Store
 
 # Not committed: its license does not allow republishing the collection.
-# See docs/UI_SKILLS.md. The markers belong to the `skills` command.
-# skills:start
+# See docs/UI_SKILLS.md.
 /.claude/skills/transitions-dev
-# skills:end
 .agents/

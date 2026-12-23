@@ -6,14 +6,14 @@ The design itself is recorded in [`.interface-design/system.md`](../.interface-d
 
 ## Which one to use
 
-Use one at a time, in this order. Skip the steps you do not need.
+Use only the one that fits the task. For a larger change, use them one at a time in this order and skip the steps you do not need.
 
 | Step | Skill | Ask it for | What it does |
 | --- | --- | --- | --- |
 | 1. Rules | `interface-design` | "Read the design system, then plan this change" | Keeps new parts consistent with `system.md` |
 | 2. Audit | `better-interface` | "Audit the project list page" | Ranked report. Does not edit. Loads the seven helpers itself |
 | 3. Polish | `baseline-ui` | "/baseline-ui src/components/ProjectCard.astro" | Lists problems in spacing, type and hierarchy, with fixes |
-| 4. Transitions | `transitions-dev` | "Review where a transition would help" | Ready CSS for a state change |
+| 4. Transitions | `transitions-dev` | "Review where a transition would help" | Ready CSS for a state change. **Install it first, see below** |
 | 5. Motion | `improve-animations` | "Quick audit of the animations" | Writes plans to `plans/`. Does not edit source |
 
 After any change: `npm run verify`, then look at it at 320, 768 and 1440px. Update `system.md` if a rule changed.
@@ -42,7 +42,7 @@ The helpers are `better-accessibility`, `better-layout`, `better-writing`, `bett
 
 ## What is installed
 
-Installed on 2026-12-23 for this project only, in `.claude/skills/`, with `skills` 1.12.2 (MIT, by Vercel Labs). [`skills-lock.json`](../skills-lock.json) records the exact commit and a hash of each.
+Installed on 2026-12-23 for this project only, in `.claude/skills/`, with `skills` 1.12.2 (MIT, by Vercel Labs). [`skills-lock.json`](../skills-lock.json) records the exact commit and a hash of the eleven skills that are in Git. `transitions-dev` is not in the lock file, because a fresh copy of the project does not contain it. Its commit is fixed in the command below.
 
 | Skill | Source | Commit | License | In this repository |
 | --- | --- | --- | --- | --- |
@@ -58,15 +58,15 @@ The Transitions.dev license allows use and changes in any project, but not publi
 
 ### Install `transitions-dev` on a new computer
 
-Run this in the project folder. Git ignores the result.
+A fresh copy of the project has the other eleven skills and works without this one. To add it, run this in the project folder. Git ignores the result, and `--no-lockfile` keeps the lock file as it is.
 
 ```sh
-npx skills@1.12.2 add "Jakubantalik/transitions.dev#8c8f245403616eea5196c07d62f91f67522d5efd" --skill transitions-dev -a claude-code --copy -y
+npx skills@1.12.2 add "Jakubantalik/transitions.dev#8c8f245403616eea5196c07d62f91f67522d5efd" --skill transitions-dev -a claude-code --copy --no-lockfile -y
 ```
 
 The installer sends anonymous usage data unless `DISABLE_TELEMETRY=1` is set. In PowerShell, run `$env:DISABLE_TELEMETRY=1` first.
 
-Then start Claude Code in this folder and type `/`. All five names should appear, with the seven helpers.
+Then start Claude Code in this folder and type `/`. `transitions-dev` should now appear with the others.
 
 ### Update a skill
 
@@ -81,4 +81,11 @@ Read before installing, at the commits above:
 - The installed files are identical to the reviewed ones.
 - Claude Code 2.1.356 lists all twelve when started in this folder.
 
-The skills have not been used on a real change to this site yet, so the quality of their advice here is untested.
+- A fresh copy of the project lists the eleven skills in Git, and all twelve after the `transitions-dev` command. The lock file reports nothing missing.
+- One read-only audit was run with `better-interface` on the Contact page, using its seven helpers. It read `system.md`, changed no file and proposed nothing that conflicts with the design. It found no serious problem and two small ones:
+  - The focus ring of the skip link is royal blue on the royal blue header, so only the link's dark box shows (`global.css`, `:focus-visible` and `.skip`).
+  - Hover styles on the contact links also apply on touch screens, where they can stay on after a tap (`global.css`, `.reach li a:hover`).
+
+  Both are recorded here and not fixed, because the setup was not allowed to change the site.
+
+The skills have not been used for a real change to the site yet, and one audit does not prove that Claude picks the right skill every time. Name the skill you want.

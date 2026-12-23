@@ -98,15 +98,6 @@
       "skillPath": ".claude/skills/interface-design/SKILL.md",
       "source": "Dammyjay93/interface-design",
       "sourceType": "github"
-    },
-    "transitions-dev": {
-      "commit": "8c8f245403616eea5196c07d62f91f67522d5efd",
-      "computedHash": "e305ce269cd8463d75195dcb15cb5c82258f6d462284213fd1a213532b24eb2d",
-      "installMode": "copy",
-      "ref": "8c8f245403616eea5196c07d62f91f67522d5efd",
-      "skillPath": "skills/transitions-dev/SKILL.md",
-      "source": "Jakubantalik/transitions.dev",
-      "sourceType": "github"
     }
   },
   "version": 2
