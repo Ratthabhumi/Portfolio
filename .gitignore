@@ -6,3 +6,8 @@ playwright-report/
 .env
 .env.*
 .DS_Store
+
+# Not committed: its license does not allow republishing the collection.
+# See docs/UI_SKILLS.md.
+/.claude/skills/transitions-dev
+.agents/
