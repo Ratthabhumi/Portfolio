@@ -70,7 +70,7 @@ Then start Claude Code in this folder and type `/`. `transitions-dev` should now
 
 ### Update a skill
 
-The versions are fixed on purpose. Update `better-interface` and its helpers together. To update one, read what changed in its repository, then run the same command with the new commit, and check `git diff`. Treat a new version as untrusted until you have read it.
+The versions are fixed on purpose. Update `better-interface` and its helpers together. To update one, read what changed in its repository, then run the same command with that skill's repository, name and new commit, and check `git diff`. Leave out `--no-lockfile` for the eleven skills in Git, so that the lock file records the new version. Treat a new version as untrusted until you have read it.
 
 ## Review record
 
@@ -80,7 +80,6 @@ Read before installing, at the commits above:
 - None asks for credentials, sends data or runs an installer. No hidden characters were found.
 - The installed files are identical to the reviewed ones.
 - Claude Code 2.1.356 lists all twelve when started in this folder.
-
 - A fresh copy of the project lists the eleven skills in Git, and all twelve after the `transitions-dev` command. The lock file reports nothing missing.
 - One read-only audit was run with `better-interface` on the Contact page, using its seven helpers. It read `system.md`, changed no file and proposed nothing that conflicts with the design. It found no serious problem and two small ones:
   - The focus ring of the skip link is royal blue on the royal blue header, so only the link's dark box shows (`global.css`, `:focus-visible` and `.skip`).
