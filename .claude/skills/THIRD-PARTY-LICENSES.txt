@@ -2,7 +2,8 @@ The skills listed here are copied unchanged from their repositories.
 Versions are in skills-lock.json. Each is under the MIT License, reproduced below.
 
 ================================================================
-better-interface
+better-interface, better-accessibility, better-layout, better-writing,
+better-typography, better-colors, better-ui, better-motion
 https://github.com/jakubkrehel/skills
 
 MIT License
