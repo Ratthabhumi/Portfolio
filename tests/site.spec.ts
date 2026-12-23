@@ -94,6 +94,24 @@ test.describe('on a touch screen', () => {
   });
 });
 
+test('the drawing never covers the contact headline', async ({ page }) => {
+  for (const path of [BASE, BASE + 'contact/']) {
+    await page.goto(path);
+    for (const width of [320, 768, 959, 960, 1024, 1100, 1199, 1200, 1280, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      const covered = await page.locator('.reach').evaluate((section) => {
+        const image = section.querySelector('img')!.getBoundingClientRect();
+        const text = document.createRange();
+        text.selectNodeContents(section.querySelector('.display')!);
+        return [...text.getClientRects()].some(
+          (line) => line.right > image.left && line.left < image.right && line.bottom > image.top && line.top < image.bottom,
+        );
+      });
+      expect(covered, `${path} at ${width}px`).toBe(false);
+    }
+  }
+});
+
 test('keyboard users can skip to the content', async ({ page }) => {
   await page.goto(BASE);
   await page.keyboard.press('Tab');
