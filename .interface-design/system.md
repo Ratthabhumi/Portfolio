@@ -90,7 +90,7 @@ Headings use `text-wrap: balance`, ledes use `pretty`. Numbers that change or li
 - Reading width is 44rem in a case study.
 - Bands run the full width and change tone. Two neighbors should not look alike, so `tone`, `card` and `sections` vary by project.
 
-Breakpoints are written in rem. The main one is **60rem** (desktop layout). **48rem** starts two columns and full tables, and **40rem** and **72rem** adjust grids. Rules for 47.99, 40, 34, 30, 26 and 23rem and below fix single components on small screens. Do not add another before trying these.
+Breakpoints are written in rem. The main one is **60rem** (desktop layout). **48rem** starts two columns and full tables, and **40rem** and **72rem** adjust grids. **75rem** only sets the size of the drawing beside the contact headline, which it would touch at 72rem. Rules for 47.99, 40, 34, 30, 26 and 23rem and below fix single components on small screens. Do not add another before trying these.
 
 ## Shape and depth
 
