@@ -27,6 +27,7 @@ If port 4321 already serves a preview, the tests reuse it. Stop it with `npx ast
 | CV | Add or replace `public/Ratthabhumi_Peansukmanee_CV.pdf`, keeping the name |
 | Home page headline and skills | `src/pages/index.astro`. For the share image, edit `scripts/og-image.mjs` and run `npm run og` |
 | Colours and type | The first 20 lines of `src/styles/global.css` |
+| The design itself | Read `.interface-design/system.md` first. [UI skills](docs/UI_SKILLS.md) lists the Claude Code skills set up for this |
 
 ### Add or update a project
 
