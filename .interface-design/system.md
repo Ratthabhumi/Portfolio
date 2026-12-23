@@ -122,8 +122,8 @@ There are no dialogs, drawers, menus, toasts or dark theme. Do not add them with
 
 | State | Treatment |
 | --- | --- |
-| Focus | 3px `--link` outline, 3px outside. Inside the edge (-5 or -6px) where the outline would be cut off |
-| Hover | Colors invert on buttons, underlines thicken on links. Instant |
+| Focus | 3px `--link` outline, 3px outside. Inside the edge (-5 or -6px) where the outline would be cut off. The skip link's is white, inside its dark box |
+| Hover | Colors invert on buttons, underlines thicken on links. Instant. A new hover background goes in `@media (hover: hover)`, so it does not stick after a tap |
 | Selected | `--act` fill on tabs, `--act` border on steps and choices |
 | Disabled | `aria-disabled`, opacity .45, still focusable |
 | Passed or stopped | The word first (Yes/No, Passed/Not passed), then color |
