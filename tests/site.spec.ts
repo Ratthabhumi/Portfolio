@@ -82,10 +82,25 @@ for (const path of pages) {
   });
 }
 
+test.describe('on a touch screen', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+
+  test('a contact link does not stay highlighted after a tap', async ({ page }) => {
+    await page.goto(BASE + 'contact/');
+    const link = page.locator('.reach li a').first();
+    await link.evaluate((a) => a.addEventListener('click', (e) => e.preventDefault()));
+    await link.tap();
+    await expect(link).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  });
+});
+
 test('keyboard users can skip to the content', async ({ page }) => {
   await page.goto(BASE);
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
+  // The ring is drawn inside the dark box, so it shows on every page color.
+  await expect(page.locator('.skip')).toHaveCSS('outline-color', 'rgb(255, 255, 255)');
+  await expect(page.locator('.skip')).toHaveCSS('outline-offset', '-6px');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#main$/);
 });
