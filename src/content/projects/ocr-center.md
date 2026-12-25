@@ -3,7 +3,7 @@ title: OCR_Center
 tagline: Thai and English OCR that never loses the original.
 summary: 'Thai and English OCR for images and PDFs, with a web UI, REST API and MCP tools. Every result traces back to an unchanged original file.'
 category: Document intelligence
-updatedAt: 2026-12-25
+updatedAt: 2026-12-26
 published: true
 featured: true
 order: 1
@@ -126,7 +126,7 @@ flow:
     - { name: Store, detail: The upload is saved unchanged and its SHA-256 recorded. }
     - { name: Queue, detail: The document row in PostgreSQL is also the job. }
     - { name: Choose a source, detail: A sound PDF text layer is used as is. A corrupted one goes to OCR. }
-    - { name: Recognise, detail: 'OpenThai reads the page, and formulas become LaTeX. Tesseract takes over a page it cannot read.' }
+    - { name: Recognise, detail: 'OpenThai reads the page, and formulas become LaTeX. Tesseract fills in numbers and English words it left out, or takes over a page it cannot read.' }
     - { name: Return, detail: 'Text, Markdown, JSON and searchable PDF, with a box and score per OCR line.' }
     - { name: Correct, detail: A person's edit is stored beside the OCR text and never replaces it. }
 
@@ -141,7 +141,7 @@ architecture:
     - name: Gets processed by
       parts:
         - { name: Text-layer check, detail: Rejects corrupted PDF text and sends the page to OCR, check: true }
-        - { name: OCR worker, detail: 'OpenThai with formula reading, and Tesseract as the fallback' }
+        - { name: OCR worker, detail: 'OpenThai with formula reading. Tesseract fills gaps and is the fallback' }
         - { name: Human correction, detail: Stored beside the machine's text, check: true }
     - name: Is kept in
       parts:
@@ -150,7 +150,7 @@ architecture:
 
 limitations:
   - 'No accuracy figures exist for paper scans, invoices or forms.'
-  - 'OpenThai can drop a lone digit without a warning. On the synthetic invoice it left out both quantities, 1 and 2, which Tesseract read.'
+  - 'OpenThai can miss a digit that stands alone. Tesseract now reads each page too, fills such gaps and adds a warning. That is proven only on one synthetic invoice, where the missing quantities 1 and 2 came back. It does not catch a misread digit, a whole missing line or missing Thai words.'
   - 'Formula reading misses single symbols inside a sentence, and the demo does not offer it.'
   - 'It reads no values from charts, no handwriting, and no fields such as a total. Tables come out as lines of text.'
   - 'The released image still reads with Tesseract. OpenThai needs a build from source.'
@@ -181,6 +181,8 @@ One Python process serves the web UI, REST API, MCP endpoint and OCR worker. RES
 
 OpenThai is the main engine on my machine and in the demo. On my machine, two more models find formulas and write them as LaTeX. The demo has only 512 MB of memory, so it runs OpenThai in a low-memory mode without formulas.
 
+Both also read each page a second time with Tesseract. It adds numbers and English words that OpenThai left out, with a warning to check them, and never replaces OpenThai's text. On the demo, a large page full of text can run out of time for this. It then shows OpenThai's text alone, with a warning.
+
 Reading a document again keeps the earlier result, and every correction stays in the history. The searchable PDF uses the corrected text.
 
 ## Testing and verification
@@ -188,6 +190,8 @@ Reading a document again keeps the earlier result, and every correction stays in
 - **82 of 82 automated tests** passed on 25 December 2026 with real PostgreSQL, Tesseract, OpenThai and the formula models.
 - **24 of 24 end-to-end checks** passed the same day against a live service reading with Tesseract. They cover both languages, tenant isolation over REST and MCP, and recovery after the process is killed during a job.
 - **A 40-page scanned PDF** finished in 47 seconds with 173 MB peak server memory.
+
+I ran the tests and checks above before adding the second read with Tesseract.
 
 GitHub Actions is set up to run the tests, the end-to-end checks and a Docker Compose restart test on every push.
 
