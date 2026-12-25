@@ -24,6 +24,6 @@ const thai = (s: string) => /[\u0E00-\u0E7F]/.test(s);
       <li data-l={i} class:list={{ least: i === least }}><span lang={thai(l.text) ? 'th' : undefined}>{l.text}</span><b>{l.score.toFixed(1)}</b></li>
     ))}
   </ol>
-  <figcaption>Real output from a synthetic test invoice. The number is the engine's confidence, not proof. Red is the line it was least sure of.</figcaption>
+  <figcaption>Real Tesseract output from a synthetic test invoice. The number is the engine's confidence, not proof. Red is the line it was least sure of.</figcaption>
 </figure>
 <style is:inline set:html={css}></style>

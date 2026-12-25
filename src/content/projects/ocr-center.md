@@ -3,7 +3,7 @@ title: OCR_Center
 tagline: Thai and English OCR that never loses the original.
 summary: 'Thai and English OCR for images and PDFs, with a web UI, REST API and MCP tools. Every result traces back to an unchanged original file.'
 category: Document intelligence
-updatedAt: 2026-12-24
+updatedAt: 2026-12-25
 published: true
 featured: true
 order: 1
@@ -13,64 +13,64 @@ visual: ocr-scan
 homeShows: image
 sections: [gallery, flow, decisions, architecture, evidence]
 
-implementationStatus: { level: 'yes', note: 'Upload, OCR, correction, search, REST, MCP and a public demo.' }
-testingStatus: { level: 'yes', note: '73 tests and 24 end-to-end checks on synthetic documents. One OpenThai test needs its model and was not run.' }
-verificationStatus: { level: 'partly', note: '60 real images measured, but no person has checked the reference text. No figure for paper scans or invoices.' }
+implementationStatus: { level: 'yes', note: 'Upload, OCR, formulas, correction history, search, REST, MCP and a public demo.' }
+testingStatus: { level: 'yes', note: '82 tests and 24 end-to-end checks pass, on synthetic documents.' }
+verificationStatus: { level: 'partly', note: '60 real images measured. An AI assistant checked the reference line by line, I only looked through it. No figure for paper scans or invoices.' }
 productionReadiness: { level: 'no', note: Runs on a private machine. The public demo is a limited mode. }
 
 brief:
   problem: 'Thai has no spaces between words, and many Thai PDFs hide a corrupted text layer. Ordinary search and copying both fail.'
   contribution: 'I set the scope, architecture and acceptance tests. Claude wrote much of the code under my direction.'
-  result: 'Text, boxes and scores for every line, plus search that works in Thai. On 30 screenshots, OpenThai read 9.9% of characters wrong and Tesseract 15.4%.'
+  result: 'A tool I use on my own machine. On 30 photographed slides, OpenThai read 4.7% of characters wrong and Tesseract 50.1%.'
 
 heroImage:
-  src: ../../assets/projects/ocr-center/ocr-lines-confidence.png
-  alt: 'OCR_Center with a synthetic invoice open, a box around each detected line and a confidence score beside each line of text'
+  src: ../../assets/projects/ocr-center/review-formulas.png
+  alt: 'OCR_Center with a synthetic slide on the left and its text on the right, including two formulas read as LaTeX and drawn again, with a score for each line'
 gallery:
-  - src: ../../assets/projects/ocr-center/ocr-lines-confidence.png
-    alt: 'OCR_Center with a synthetic invoice open, a box around each detected line and a confidence score beside each line of text'
-    caption: The app in demo mode on 21 December 2026. The invoice is a synthetic test file.
+  - src: ../../assets/projects/ocr-center/review-formulas.png
+    alt: 'OCR_Center with a synthetic slide on the left and its text on the right, including two formulas read as LaTeX and drawn again, with a score for each line'
+    caption: 'The review screen on 25 December 2026, reading formulas with OpenThai. The slide is synthetic, made for this picture.'
   - src: ../../assets/projects/ocr-center/search-thai.png
-    alt: 'OCR_Center search results for the Thai word for Bangkok, listing three matching documents'
+    alt: 'OCR_Center search results for the Thai word for Bangkok, listing two matching documents'
     caption: A search for กรุงเทพ finds it inside กรุงเทพมหานคร.
-technology: [Python, FastAPI, PostgreSQL 16, pg_trgm, OpenThai OCR, Tesseract 5, pypdfium2, OCRmyPDF, MCP, Docker Compose, GitHub Actions]
+technology: [Python, FastAPI, PostgreSQL 16, pg_trgm, OpenThai OCR, Tesseract 5, PP-DocLayoutV3, Pix2Text MFR, pypdfium2, pikepdf, MCP, Docker Compose, GitHub Actions]
 repositoryLink: https://github.com/Ratthabhumi/OCR_Center
 demoLink:
   url: https://ocr-center-demo.onrender.com
-  note: 'The demo reads with Tesseract. It runs on free hosting and sleeps when idle. The first load can take a minute, or need a second try.'
+  note: 'The demo reads with OpenThai, but not formulas. Do not upload private documents. It runs on free hosting and sleeps when idle. The first load can take a minute, or need a second try.'
 otherLinks:
   - { label: See the verification run, url: 'https://github.com/Ratthabhumi/OCR_Center/blob/main/docs/VERIFICATION.md' }
 
 metrics:
-  - value: '73 of 74'
-    label: 'automated tests passed. One was skipped, because it needs the OpenThai model'
+  - value: '82 of 82'
+    label: automated tests passed
     kind: local
     verification: rerun
-    measuredAt: 2026-12-24
-    source: 'Test suite in the repository, with real PostgreSQL and Tesseract'
+    measuredAt: 2026-12-25
+    source: 'Test suite in the repository, with real PostgreSQL, Tesseract and OpenThai'
     url: https://github.com/Ratthabhumi/OCR_Center/tree/main/tests
   - value: '24 of 24'
     label: end-to-end checks passed
     kind: end-to-end
     verification: rerun
-    measuredAt: 2026-12-24
+    measuredAt: 2026-12-25
     source: scripts/verify_e2e.py on Linux with Tesseract
     url: https://github.com/Ratthabhumi/OCR_Center/blob/main/scripts/verify_e2e.py
-  - value: '9.9%'
-    label: 'of characters read wrong by OpenThai on 30 real screenshots. Tesseract had 15.4%'
+  - value: '4.7%'
+    label: 'of characters read wrong by OpenThai on 30 photographed slides. Tesseract had 50.1%'
     kind: real-world
     verification: recorded
-    measuredAt: 2026-12
-    source: docs/benchmark.md. No person has checked the reference text
+    measuredAt: 2026-12-25
+    source: docs/benchmark.md. An AI assistant checked the reference text
     url: https://github.com/Ratthabhumi/OCR_Center/blob/main/docs/benchmark.md
 
 evidence:
   - claim: The code does what its tests say
-    check: '74 automated tests with real PostgreSQL and Tesseract'
-    result: '73 passed, 1 skipped'
+    check: '82 automated tests with real PostgreSQL, Tesseract, OpenThai and the formula models'
+    result: '82 passed'
     kind: local
     verification: rerun
-    measuredAt: 2026-12-24
+    measuredAt: 2026-12-25
     source: Test suite in the repository
     url: https://github.com/Ratthabhumi/OCR_Center/tree/main/tests
   - claim: The whole service works together
@@ -78,7 +78,7 @@ evidence:
     result: '24 passed'
     kind: end-to-end
     verification: rerun
-    measuredAt: 2026-12-24
+    measuredAt: 2026-12-25
     source: scripts/verify_e2e.py on Linux with Tesseract
     url: https://github.com/Ratthabhumi/OCR_Center/blob/main/scripts/verify_e2e.py
   - claim: A crash loses nothing
@@ -86,16 +86,24 @@ evidence:
     result: 'All 7 documents intact, job resumed'
     kind: end-to-end
     verification: rerun
-    measuredAt: 2026-12-24
+    measuredAt: 2026-12-25
     source: scripts/verify_e2e.py on Linux with Tesseract
     url: https://github.com/Ratthabhumi/OCR_Center/blob/main/scripts/verify_e2e.py
   - claim: It reads real screenshots
     check: '30 phone screenshots picked at random from 985'
-    result: 'OpenThai 9.9% wrong, Tesseract 15.4%, provisional'
+    result: 'OpenThai 9.4% wrong, Tesseract 13.7%'
     kind: real-world
     verification: recorded
-    measuredAt: 2026-12
+    measuredAt: 2026-12-25
     source: docs/benchmark.md
+    url: https://github.com/Ratthabhumi/OCR_Center/blob/main/docs/benchmark.md
+  - claim: It reads formulas
+    check: '30 photographed slides, compared with the images by an AI assistant'
+    result: '23 of the 24 formulas it returned were right'
+    kind: real-world
+    verification: recorded
+    measuredAt: 2026-12-25
+    source: docs/benchmark.md. Formulas it missed were not counted
     url: https://github.com/Ratthabhumi/OCR_Center/blob/main/docs/benchmark.md
 
 decisions:
@@ -118,7 +126,7 @@ flow:
     - { name: Store, detail: The upload is saved unchanged and its SHA-256 recorded. }
     - { name: Queue, detail: The document row in PostgreSQL is also the job. }
     - { name: Choose a source, detail: A sound PDF text layer is used as is. A corrupted one goes to OCR. }
-    - { name: Recognise, detail: 'The chosen engine reads Thai and English. With Tesseract, weak pages can get one retry at twice the size.' }
+    - { name: Recognise, detail: 'OpenThai reads the page, and formulas become LaTeX. Tesseract takes over a page it cannot read.' }
     - { name: Return, detail: 'Text, Markdown, JSON and searchable PDF, with a box and score per OCR line.' }
     - { name: Correct, detail: A person's edit is stored beside the OCR text and never replaces it. }
 
@@ -133,7 +141,7 @@ architecture:
     - name: Gets processed by
       parts:
         - { name: Text-layer check, detail: Rejects corrupted PDF text and sends the page to OCR, check: true }
-        - { name: OCR worker, detail: 'OpenThai on my own install, Tesseract as the fallback and in the demo' }
+        - { name: OCR worker, detail: 'OpenThai with formula reading, and Tesseract as the fallback' }
         - { name: Human correction, detail: Stored beside the machine's text, check: true }
     - name: Is kept in
       parts:
@@ -142,10 +150,12 @@ architecture:
 
 limitations:
   - 'No accuracy figures exist for paper scans, invoices or forms.'
-  - 'OpenThai is an option to turn on. The released image and the public demo read with Tesseract, which does badly on photographed slides.'
-  - Tables come out as lines of text. There is no table extraction.
-  - 'A high confidence score does not mean the text is right. One slide said "$1" and was read as "$4" with a score of 84.'
-  - 'HTTPS setup, user accounts, key rotation, tested backups and monitoring are not in place, so a normal install belongs on a private network.'
+  - 'OpenThai can drop a lone digit without a warning. On the synthetic invoice it left out both quantities, 1 and 2, which Tesseract read.'
+  - 'Formula reading misses single symbols inside a sentence, and the demo does not offer it.'
+  - 'It reads no values from charts, no handwriting, and no fields such as a total. Tables come out as lines of text.'
+  - 'The released image still reads with Tesseract. OpenThai needs a build from source.'
+  - 'A high confidence score does not mean the text is right. With Tesseract, one slide said "$1" and was read as "$4" with a score of 84.'
+  - 'HTTPS setup, user accounts, key rotation, automatic backups and monitoring are not in place, so a normal install belongs on a private network.'
   - The demo runs on free hosting and sleeps when idle. The first load can take about a minute.
 ---
 
@@ -169,11 +179,15 @@ I built it with AI assistance. Claude wrote much of the code under my direction,
 
 One Python process serves the web UI, REST API, MCP endpoint and OCR worker. REST and MCP call the same service code, so a document uploaded through one can be read through the other. Each API key maps to a tenant, and document queries filter on it.
 
+OpenThai is the main engine on my machine and in the demo. On my machine, two more models find formulas and write them as LaTeX. The demo has only 512 MB of memory, so it runs OpenThai in a low-memory mode without formulas.
+
+Reading a document again keeps the earlier result, and every correction stays in the history. The searchable PDF uses the corrected text.
+
 ## Testing and verification
 
-- **73 of 74 automated tests** passed on 24 December 2026 with real PostgreSQL and Tesseract. The other one needs the OpenThai model and was skipped.
-- **24 of 24 end-to-end checks** passed the same day against a live service. They cover both languages, tenant isolation over REST and MCP, and recovery after the process is killed during a job.
-- **A 40-page scanned PDF** finished in 45 seconds with 178 MB peak server memory.
+- **82 of 82 automated tests** passed on 25 December 2026 with real PostgreSQL, Tesseract, OpenThai and the formula models.
+- **24 of 24 end-to-end checks** passed the same day against a live service reading with Tesseract. They cover both languages, tenant isolation over REST and MCP, and recovery after the process is killed during a job.
+- **A 40-page scanned PDF** finished in 47 seconds with 173 MB peak server memory.
 
 GitHub Actions is set up to run the tests, the end-to-end checks and a Docker Compose restart test on every push.
 
@@ -183,9 +197,11 @@ I compared two engines on 60 of my own images, on a PC without a GPU. The number
 
 | Images | OpenThai | Tesseract 5 |
 |---|---|---|
-| 30 phone screenshots | 9.9% | 15.4% |
-| 30 photographed slides | 3.3% | 47.4% |
+| 30 phone screenshots | 9.4% | 13.7% |
+| 30 photographed slides | 4.7% | 50.1% |
 
-OpenThai is now the engine I use on my own machine, with Tesseract as the fallback for a page it cannot read. The slide set deliberately includes five slides that Tesseract had returned empty.
+The slide set deliberately includes five slides that Tesseract had returned empty. The figures leave out formulas and charts, and they describe these 60 images only.
 
-An AI assistant transcribed the reference text and no person has checked it, so these figures are provisional. I did not rerun this benchmark for this page.
+Formula reading returned 24 formulas on the slides, and 23 were right. Formulas it missed were not counted, so this is not a detection rate.
+
+An AI assistant wrote the reference text and compared it with the images line by line. I looked through all 60 pages, but only quickly. I did not rerun this benchmark for this page.
