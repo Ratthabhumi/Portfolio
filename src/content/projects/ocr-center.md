@@ -14,7 +14,7 @@ homeShows: image
 sections: [gallery, flow, decisions, architecture, evidence]
 
 implementationStatus: { level: 'yes', note: 'Upload, OCR, formulas, correction history, search, REST, MCP and a public demo.' }
-testingStatus: { level: 'yes', note: '82 tests and 24 end-to-end checks pass, on synthetic documents.' }
+testingStatus: { level: 'yes', note: '95 tests and 24 end-to-end checks pass, on synthetic documents.' }
 verificationStatus: { level: 'partly', note: '60 real images measured. An AI assistant checked the reference line by line, I only looked through it. No figure for paper scans or invoices.' }
 productionReadiness: { level: 'no', note: Runs on a private machine. The public demo is a limited mode. }
 
@@ -42,18 +42,18 @@ otherLinks:
   - { label: See the verification run, url: 'https://github.com/Ratthabhumi/OCR_Center/blob/main/docs/VERIFICATION.md' }
 
 metrics:
-  - value: '82 of 82'
+  - value: '95 of 95'
     label: automated tests passed
     kind: local
     verification: rerun
-    measuredAt: 2026-12-25
+    measuredAt: 2026-12-26
     source: 'Test suite in the repository, with real PostgreSQL, Tesseract and OpenThai'
     url: https://github.com/Ratthabhumi/OCR_Center/tree/main/tests
   - value: '24 of 24'
     label: end-to-end checks passed
     kind: end-to-end
     verification: rerun
-    measuredAt: 2026-12-25
+    measuredAt: 2026-12-26
     source: scripts/verify_e2e.py on Linux with Tesseract
     url: https://github.com/Ratthabhumi/OCR_Center/blob/main/scripts/verify_e2e.py
   - value: '4.7%'
@@ -66,11 +66,11 @@ metrics:
 
 evidence:
   - claim: The code does what its tests say
-    check: '82 automated tests with real PostgreSQL, Tesseract, OpenThai and the formula models'
-    result: '82 passed'
+    check: '95 automated tests with real PostgreSQL, Tesseract, OpenThai and the formula models'
+    result: '95 passed'
     kind: local
     verification: rerun
-    measuredAt: 2026-12-25
+    measuredAt: 2026-12-26
     source: Test suite in the repository
     url: https://github.com/Ratthabhumi/OCR_Center/tree/main/tests
   - claim: The whole service works together
@@ -78,7 +78,7 @@ evidence:
     result: '24 passed'
     kind: end-to-end
     verification: rerun
-    measuredAt: 2026-12-25
+    measuredAt: 2026-12-26
     source: scripts/verify_e2e.py on Linux with Tesseract
     url: https://github.com/Ratthabhumi/OCR_Center/blob/main/scripts/verify_e2e.py
   - claim: A crash loses nothing
@@ -86,7 +86,7 @@ evidence:
     result: 'All 7 documents intact, job resumed'
     kind: end-to-end
     verification: rerun
-    measuredAt: 2026-12-25
+    measuredAt: 2026-12-26
     source: scripts/verify_e2e.py on Linux with Tesseract
     url: https://github.com/Ratthabhumi/OCR_Center/blob/main/scripts/verify_e2e.py
   - claim: It reads real screenshots
@@ -187,11 +187,11 @@ Reading a document again keeps the earlier result, and every correction stays in
 
 ## Testing and verification
 
-- **82 of 82 automated tests** passed on 25 December 2026 with real PostgreSQL, Tesseract, OpenThai and the formula models.
+- **95 of 95 automated tests** passed on 26 December 2026 with real PostgreSQL, Tesseract, OpenThai and the formula models.
 - **24 of 24 end-to-end checks** passed the same day against a live service reading with Tesseract. They cover both languages, tenant isolation over REST and MCP, and recovery after the process is killed during a job.
-- **A 40-page scanned PDF** finished in 47 seconds with 173 MB peak server memory.
+- **A 40-page scanned PDF** finished in 40 seconds with 173 MB peak server memory.
 
-I ran the tests and checks above before adding the second read with Tesseract.
+These runs used the version with the second read. The automated tests cover it. The end-to-end checks read with Tesseract alone, so they do not.
 
 GitHub Actions is set up to run the tests, the end-to-end checks and a Docker Compose restart test on every push.
 
