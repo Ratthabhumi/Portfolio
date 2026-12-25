@@ -14,7 +14,7 @@ const wrong = data.lines.flatMap((l, i) => (l.text === l.truth ? [] : [{ ...l, i
 const thai = (s: string) => (/[\u0E00-\u0E7F]/.test(s) ? 'th' : undefined);
 ---
 
-<LabDemo id="ocr-center" title="Can you trust a confidence score?" steps={steps} note="Real OCR_Center output for a synthetic invoice, 23 December 2026. OCR_Center saves corrections page by page. They are split by line here.">
+<LabDemo id="ocr-center" title="Can you trust a confidence score?" steps={steps} note="Real OCR_Center output for a synthetic invoice, read with Tesseract on 23 December 2026. OCR_Center saves corrections page by page. They are split by line here.">
   <div class="lab-ocr">
     <div class="scan-page" data-on="0 1 2">
       <Image src={page} alt="A blurry synthetic invoice in Thai and English" widths={[560]} sizes="560px" quality={70} />
