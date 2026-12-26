@@ -9,7 +9,7 @@ interface Props {
   {Astro.props.decisions.map((d) => (
     <li>
       <h3>{d.chose}</h3>
-      <p class="over"><span>Instead of</span> {d.over}</p>
+      {d.over && <p class="over"><span>Instead of</span> {d.over}</p>}
       <p>{d.because}</p>
     </li>
   ))}
