@@ -15,8 +15,8 @@ sections: [gallery, flow, decisions, architecture, evidence]
 
 implementationStatus: { level: 'yes', note: 'Upload, OCR, formulas, correction history, search, REST, MCP and a public demo.' }
 testingStatus: { level: 'yes', note: '95 tests and 24 end-to-end checks pass, on synthetic documents.' }
-verificationStatus: { level: 'partly', note: '60 real images measured. An AI assistant checked the reference line by line, I only looked through it. No figure for paper scans or invoices.' }
-productionReadiness: { level: 'no', note: Runs on a private machine. The public demo is a limited mode. }
+verificationStatus: { level: 'partly', note: 'Measured on 60 of my own images. An AI assistant checked the reference text line by line, and I only skimmed it. Paper scans and real invoices are not measured.' }
+productionReadiness: { level: 'partly', note: 'I use it on my own machine, and it has backup and restore scripts. No HTTPS setup, user accounts or monitoring, so it is not ready as a public service.' }
 
 brief:
   problem: 'Thai has no spaces between words, and many Thai PDFs hide a corrupted text layer. Ordinary search and copying both fail.'
@@ -149,63 +149,63 @@ architecture:
         - { name: Original file, detail: 'Never changed, and matched by SHA-256', check: true }
 
 limitations:
-  - 'No accuracy figures exist for paper scans, invoices or forms.'
-  - 'OpenThai can miss a digit that stands alone. Tesseract now reads each page too, fills such gaps and adds a warning. That is proven only on one synthetic invoice, where the missing quantities 1 and 2 came back. It does not catch a misread digit, a whole missing line or missing Thai words.'
-  - 'Formula reading misses single symbols inside a sentence, and the demo does not offer it.'
-  - 'It reads no values from charts, no handwriting, and no fields such as a total. Tables come out as lines of text.'
-  - 'The released image still reads with Tesseract. OpenThai needs a build from source.'
-  - 'A high confidence score does not mean the text is right. With Tesseract, one slide said "$1" and was read as "$4" with a score of 84.'
-  - 'HTTPS setup, user accounts, key rotation, automatic backups and monitoring are not in place, so a normal install belongs on a private network.'
-  - The demo runs on free hosting and sleeps when idle. The first load can take about a minute.
+  - 'I have not measured accuracy on paper scans, invoices or forms.'
+  - 'OpenThai can skip a digit that stands alone. Tesseract now reads the page too, fills in what is missing and shows a warning. I have only seen this work on one synthetic invoice, where it brought back the quantities 1 and 2. It will not catch a misread digit, a whole missing line or missing Thai words.'
+  - 'Formula reading misses single symbols inside a sentence. The demo does not have it at all.'
+  - 'It cannot read chart values or handwriting, or pick out fields such as a total. Tables come out as lines of text.'
+  - 'The released image still uses Tesseract. To get OpenThai, you have to build from source.'
+  - 'A high score can still be wrong. Tesseract read "$1" on one slide as "$4" and gave it 84.'
+  - 'There is no HTTPS setup, user accounts, key rotation or monitoring, and backups only run when someone starts or schedules them. Keep a normal install on a private network.'
+  - The demo is on free hosting and sleeps when nobody uses it. The first load can take about a minute.
 ---
 
 ## Problem
 
-I kept needing the text inside screenshots, photographed slides and PDF files. Retyping it was slow, and the OCR tools I tried did not always handle mixed Thai and English the way I needed.
+I kept needing the text from screenshots, photos of slides and PDFs. Typing it out again was slow, and the OCR tools I tried did not always cope with Thai and English on the same page.
 
-Thai adds its own difficulties. There are no spaces between words, so ordinary word search fails. Many Thai PDFs also carry a text layer that looks fine on screen but is corrupted underneath.
+Thai is harder to search because it has no spaces between words. Many Thai PDFs are also broken underneath: the page looks fine, but the text you copy out of it is garbage.
 
 ## Objective
 
-Keep the original file, make the extracted text useful, and let people fix mistakes without losing what the machine first said.
+Get usable text out, never touch the original file, and let people fix mistakes without losing what the OCR first read.
 
 ## My contribution
 
-I own the project. I decided the scope, architecture and technology, set the engineering direction, and handled testing and acceptance. I run it on my own machine.
+This is my own project. I chose what it should do, how it is built and what counts as done, and I tested it before accepting the work. I use it on my own machine.
 
-I built it with AI assistance. Claude wrote much of the code under my direction, and the commit history shows it.
+Claude wrote much of the code under my direction. You can see that in the commit history.
 
 ## Implementation
 
-One Python process serves the web UI, REST API, MCP endpoint and OCR worker. REST and MCP call the same service code, so a document uploaded through one can be read through the other. Each API key maps to a tenant, and document queries filter on it.
+The web page, REST API, MCP endpoint and OCR worker all run in one Python process. REST and MCP use the same code underneath, so a file uploaded through one can be read through the other. Each API key belongs to one tenant and only sees that tenant's documents.
 
-OpenThai is the main engine on my machine and in the demo. On my machine, two more models find formulas and write them as LaTeX. The demo has only 512 MB of memory, so it runs OpenThai in a low-memory mode without formulas.
+OpenThai does the main reading, both on my machine and in the demo. My machine also runs two models that find formulas and write them as LaTeX. The demo only has 512 MB of memory, so it runs OpenThai in a low-memory mode and skips formulas.
 
-Both also read each page a second time with Tesseract. It adds numbers and English words that OpenThai left out, with a warning to check them, and never replaces OpenThai's text. On the demo, a large page full of text can run out of time for this. It then shows OpenThai's text alone, with a warning.
+Tesseract then reads the same page again, on my machine and in the demo. If it finds a number or an English word that OpenThai left out, the app adds it and asks you to check it. It never replaces what OpenThai read. In the demo, a large page full of text can run out of time for this second read. You then get OpenThai's text alone, with a warning.
 
-Reading a document again keeps the earlier result, and every correction stays in the history. The searchable PDF uses the corrected text.
+If you run OCR on a document again, the earlier result is kept. So is every correction, and the searchable PDF uses the corrected text.
 
 ## Testing and verification
 
-- **95 of 95 automated tests** passed on 26 December 2026 with real PostgreSQL, Tesseract, OpenThai and the formula models.
-- **24 of 24 end-to-end checks** passed the same day against a live service reading with Tesseract. They cover both languages, tenant isolation over REST and MCP, and recovery after the process is killed during a job.
-- **A 40-page scanned PDF** finished in 40 seconds with 173 MB peak server memory.
+- **95 of 95 automated tests** passed on 26 December 2026, using real PostgreSQL, Tesseract, OpenThai and the formula models.
+- **24 of 24 end-to-end checks** passed the same day on a running service. They cover Thai and English, keeping tenants apart over REST and MCP, and recovering after the process is killed in the middle of a job.
+- **A 40-page scanned PDF** took 40 seconds, and the server used 173 MB of memory at its peak.
 
-These runs used the version with the second read. The automated tests cover it. The end-to-end checks read with Tesseract alone, so they do not.
+The automated tests cover the second read. The end-to-end checks do not, because they ran with Tesseract alone.
 
 GitHub Actions is set up to run the tests, the end-to-end checks and a Docker Compose restart test on every push.
 
 ## Results
 
-I compared two engines on 60 of my own images, on a PC without a GPU. The numbers are the share of characters read wrong.
+I ran both engines on 60 of my own images, on a PC without a GPU. The table shows how many characters each one got wrong.
 
 | Images | OpenThai | Tesseract 5 |
 |---|---|---|
 | 30 phone screenshots | 9.4% | 13.7% |
 | 30 photographed slides | 4.7% | 50.1% |
 
-The slide set deliberately includes five slides that Tesseract had returned empty. The figures leave out formulas and charts, and they describe these 60 images only.
+I put five slides in the set on purpose because Tesseract had returned nothing for them. Formulas and charts are not counted, and the numbers only describe these 60 images.
 
-Formula reading returned 24 formulas on the slides, and 23 were right. Formulas it missed were not counted, so this is not a detection rate.
+On the slides, the app returned 24 formulas and got 23 right. I did not count the ones it missed, so this does not tell you how many it finds.
 
-An AI assistant wrote the reference text and compared it with the images line by line. I looked through all 60 pages, but only quickly. I did not rerun this benchmark for this page.
+An AI assistant wrote the reference text and checked it against the images line by line. I went through all 60 pages myself, but only quickly. I did not run this comparison again for this page.
