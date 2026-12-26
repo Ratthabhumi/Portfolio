@@ -361,7 +361,7 @@ summary { cursor: pointer; color: var(--link); width: fit-content; }
 .decisions h3 { font-size: 1.35rem; }
 .decisions .over { color: var(--soft); }
 .decisions .over span { font-weight: 650; }
-@media (min-width: 60rem) { .decisions li { grid-template-columns: 1.1fr .9fr 1.3fr; } }
+@media (min-width: 60rem) { .decisions li { grid-template-columns: 1.1fr .9fr 1.3fr; } .decisions h3 + p:last-child { grid-column: 2 / -1; max-width: 62ch; } }
 
 /* Contact band */
 .reach { overflow: clip; }

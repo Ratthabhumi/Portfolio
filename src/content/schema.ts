@@ -83,7 +83,7 @@ export const projectSchema = <T extends z.ZodType>(image: () => T) =>
     /** Up to three headline numbers. */
     metrics: z.array(strict({ value: text('value, in quotes,'), label: text('label'), ...proof })).max(3, 'Show at most three metrics').default([]),
     evidence: z.array(strict({ claim: text('claim'), check: text('check'), result: text('result, in quotes,'), ...proof })).default([]),
-    decisions: z.array(strict({ chose: text('chose'), over: text('over'), because: text('because') })).default([]),
+    decisions: z.array(strict({ chose: text('chose'), over: text('over').optional(), because: text('because') })).default([]),
     flow: strict({ caption: text('caption'), steps: z.array(strict({ name: text('name'), detail: text('detail') })).min(2) }).optional(),
     architecture: strict({
         caption: text('caption'),

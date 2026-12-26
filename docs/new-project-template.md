@@ -65,7 +65,7 @@ limitations:
 
 # decisions:
 #   - chose: What you picked
-#     over: What you turned down
+#     over: What you turned down (optional)
 #     because: 'Why, in one sentence.'
 
 # flow:
