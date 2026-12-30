@@ -138,12 +138,14 @@ test('the live numbers stay inline, because Safari lifts them off the line other
   expect(displays).toEqual(['inline', 'inline', 'inline']);
 });
 
-test('projects come in the same order everywhere', async ({ page }) => {
+test('projects come in the same order everywhere, and the featured ones come first', async ({ page }) => {
+  const all = ['OCR_Center', 'EIMS', 'DeepTraffic', 'Chat_HAND', 'Bitlocker_Check'];
   await page.goto(`${HOME}projects/`);
-  const names = await page.locator('[class*="card-"] h2').allTextContents();
+  expect(await page.locator('[class*="card-"] h2').allTextContents()).toEqual(all.slice(0, 3));
+  expect(await page.locator('.more h3').allTextContents()).toEqual(all.slice(3));
+  expect(await page.locator('.ledger tbody th').allTextContents()).toEqual(all);
   await page.goto(HOME);
-  expect(await page.locator('.feature h2').allTextContents()).toEqual(names);
-  expect(await page.locator('.ledger tbody th').allTextContents()).toEqual(names);
-  expect(await page.getByRole('tab').allTextContents()).toEqual(names);
-  expect(names).toEqual(['OCR_Center', 'EIMS', 'DeepTraffic', 'Chat_HAND']);
+  expect(await page.locator('.feature h2').allTextContents()).toEqual(all.slice(0, 3));
+  expect(await page.locator('.more h3').allTextContents()).toEqual(all.slice(3));
+  expect(await page.getByRole('tab').allTextContents()).toEqual(all.slice(0, 4));
 });

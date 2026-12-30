@@ -18,7 +18,7 @@ const links = [
 
 <header class={`page-head case-head tone-${data.tone}`}>
   <div class="wrap">
-    <h1 class="display">{data.title}</h1>
+    <h1 class:list={["display", { long: data.title.length > 12 }]}>{data.title}</h1>
     <p class="lede">{data.tagline}</p>
     {(inLab || links.length > 0) && (
       <ul class="links">

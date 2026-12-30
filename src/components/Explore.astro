@@ -1,0 +1,15 @@
+---
+/** Technical detail that stays closed until someone wants it. A native <details>, so it works without JavaScript. */
+interface Props {
+  /** What is inside, in a few words. Shown next to the label, so nobody opens it blind. */
+  inside: string;
+}
+---
+
+<details class="explore">
+  <summary>
+    <span class="explore-label"><span class="when-closed">Explore technical details</span><span class="when-open">Hide technical details</span> <span class="arrow" aria-hidden="true">↓</span></span>
+    <span class="explore-inside">{Astro.props.inside}</span>
+  </summary>
+  <div class="explore-body"><slot /></div>
+</details>

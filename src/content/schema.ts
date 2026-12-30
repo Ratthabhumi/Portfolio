@@ -39,8 +39,6 @@ const proof = {
   url: link.optional(),
 };
 
-export const SECTIONS = ['flow', 'decisions', 'architecture', 'gallery', 'evidence'] as const;
-
 export const projectSchema = <T extends z.ZodType>(image: () => T) =>
   strict({
     title: text('title'),
@@ -54,12 +52,12 @@ export const projectSchema = <T extends z.ZodType>(image: () => T) =>
     testingStatus: status,
     verificationStatus: status,
     productionReadiness: status,
-    brief: strict({ problem: text('problem'), contribution: text('contribution'), result: text('result') }),
+    brief: strict({ problem: text('problem'), built: text('built'), contribution: text('contribution'), result: text('result') }),
 
     // Everything below is optional.
     /** false keeps the page, its images and every link to it out of the public site. */
     published: z.boolean().default(false),
-    /** true gives the project a full-width band on the home page. */
+    /** true gives the project a full-width band on the home page and the project list. Others get a shorter entry. */
     featured: z.boolean().default(false),
     /** Lower comes first. */
     order: z.number().default(100),
@@ -68,7 +66,7 @@ export const projectSchema = <T extends z.ZodType>(image: () => T) =>
     /** Layout in the project list: picture on the right, on the left, or full width. */
     card: z.enum(['right', 'left', 'wide']).default('right'),
     /** A diagram built for one project, from src/components/visuals/. */
-    visual: z.enum(['ocr-scan', 'approval-gate', 'forecast-week', 'import-twice']).optional(),
+    visual: z.enum(['ocr-scan', 'approval-gate', 'forecast-week', 'import-twice', 'five-checks']).optional(),
     /** What the home page band shows: the diagram, or heroImage. Without a diagram it shows heroImage. */
     homeShows: z.enum(['visual', 'image']).default('visual'),
     /** The main screenshot, for the project list. */
@@ -97,6 +95,4 @@ export const projectSchema = <T extends z.ZodType>(image: () => T) =>
       })
       .optional(),
     limitations: z.array(z.string()).min(1, 'List at least one limitation. Every project has one.'),
-    /** The order of the sections on the case study page. */
-    sections: z.array(z.enum(SECTIONS)).default([...SECTIONS]),
   });

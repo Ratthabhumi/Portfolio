@@ -1,6 +1,6 @@
 # Design system: engineering portfolio
 
-Read this before changing how the site looks. It records what the code does at commit `eaf4f41` (2026-12-23). The code is the source: `src/styles/global.css`, with fonts in `astro.config.mjs`. If the two disagree, trust the code and correct this file in the same commit.
+Read this before changing how the site looks. It was written at commit `eaf4f41` (2026-12-23) and updated on 2026-12-30. The code is the source: `src/styles/global.css`, with fonts in `astro.config.mjs`. If the two disagree, trust the code and correct this file in the same commit.
 
 Nothing here is a proposal unless it is marked **Proposed**.
 
@@ -14,7 +14,7 @@ Nothing here is a proposal unless it is marked **Proposed**.
 
 ## Stack
 
-Astro 7, TypeScript and one global stylesheet with CSS custom properties. There is no Tailwind, React, component library or animation library, and none is needed. Class names are short and semantic (`.feature`, `.proof`, `.gate`). JavaScript runs only on the home page (`src/scripts/lab.ts`, `src/scripts/check-page.ts`), and the page can be read without it.
+Astro 7, TypeScript and one global stylesheet with CSS custom properties. There is no Tailwind, React, component library or animation library, and none is needed. Class names are short and semantic (`.feature`, `.proof`, `.gate`). JavaScript runs only on the home page (`lab.ts`, `skills.ts` and `check-page.ts` in `src/scripts/`), and the page can be read without it.
 
 ## Color
 
@@ -54,7 +54,7 @@ Contrast on the ground, calculated from these values (WCAG AA asks for 4.5 for n
 
 `--hot` on a mist or sky ground is for large text only. For normal text, put it on `--panel`. White on `--red` is 4.8.
 
-Projects have their own tone: OCR_Center mist, EIMS sky, DeepTraffic white, Chat_HAND ink. The Proof Lab takes the tone of the chosen project, and its `--act` token (`--royal`, or white on ink) colors the active controls.
+Projects have their own tone: OCR_Center mist, EIMS sky, DeepTraffic white, Chat_HAND ink, Bitlocker_Check mist. The Proof Lab takes the tone of the chosen project, and its `--act` token (`--royal`, or white on ink) colors the active controls.
 
 Meaning never rests on color alone. A status also has a word and an icon (`Level.astro`), and a skipped record also has a diagonal line.
 
@@ -64,6 +64,7 @@ Meaning never rests on color alone. A status also has a word and an icon (`Level
 | --- | --- | --- |
 | Display | Archivo, one file fixed at weight 800, width 78 (`--font-display`, used as `--display`) | `.display`: `clamp(2.4rem, 1.4rem + 4vw, 4.6rem)`, line height .92, letter spacing -.012em, word spacing .07em |
 | Body | Anuphan variable, 100 to 700, Latin and Thai (`--font-body`) | 400, `1.0625rem`/1.6 |
+| Labels | JetBrains Mono variable, Latin only (`--font-mono`) | `.meta`: 500, `.92rem`/1.5, `--soft`. For dates, categories, places and the label on `.explore`. Never for sentences |
 
 - Emphasis, labels and headings in the body font use weight 650.
 - The display file has one weight and no Thai, so keep Thai text in the body font.
@@ -88,7 +89,7 @@ Headings use `text-wrap: balance`, ledes use `pretty`. Numbers that change or li
 - `--gap`, `clamp(4.5rem, 9vw, 8rem)`, separates sections.
 - There is no numbered spacing scale. Common steps are .8, 1.2, 1.4, 2 and 2.5rem. Reuse a nearby value before adding one.
 - Reading width is 44rem in a case study.
-- Bands run the full width and change tone. Two neighbors should not look alike, so `tone`, `card` and `sections` vary by project.
+- Bands run the full width and change tone. Two neighbors should not look alike, so `tone` and `card` vary by project. Every case study has the same order of sections.
 
 Breakpoints are written in rem. The main one is **60rem** (desktop layout). **48rem** starts two columns and full tables, and **40rem** and **72rem** adjust grids. **75rem** only sets the size of the drawing beside the contact headline, which it would touch at 72rem. Rules for 47.99, 40, 34, 30, 26 and 23rem and below fix single components on small screens. Do not add another before trying these.
 
@@ -107,8 +108,12 @@ Breakpoints are written in rem. The main one is **60rem** (desktop layout). **48
 | `.button` | Square, 2px border, padding 1.05rem 1.5rem, weight 650. `.plain` is the outline version. In the lab, `.hot` is for the action that breaks or tests something |
 | Links | Underlined, offset .2em. The line thickens on hover |
 | Navigation | Text with a 3px line under the current or hovered page. No menu button; it fits at 320px |
+| `Explore` (`.explore`) | A native `<details>`. The full-width royal bar is the control. It says what is inside before anyone opens it |
+| `MoreWork` (`.more`) | Projects that are not featured, two in a row, without a picture |
+| `Experience` (`.jobs`) | Splits work into what I did myself, helped with and worked with |
+| `Skills` | Each skill once, with where it was used. The search box needs JavaScript, the list does not |
 | `ProjectCard` | The whole row is one link. Layout `left`, `right` or `wide` comes from the project file |
-| `ProjectHero`, `.brief`, `Flow`, `Decisions`, `Architecture` | The parts of a case study, in the order that the project file sets |
+| `ProjectHero`, `.brief`, `Flow`, `Architecture`, `Decisions` | The parts of a case study, in a fixed order |
 | `EvidencePanel` (`.proof`) | Claim, check, result. The result has the red bar. Below 48rem each row becomes a block |
 | `ProjectMetrics` | Number in display type with a red bar and its source under it. Never a number without a source |
 | `Level`, `StatusDisplay` | Empty, half or ticked square, plus the word No, Partly or Yes |
@@ -140,6 +145,8 @@ Motion is rare, and all of it sits in one `prefers-reduced-motion: no-preference
 | Portrait rises once on load | .7s `cubic-bezier(.2, .8, .2, 1)`, 5% |
 | Red marker behind "I prove" after "Check this page" | .45s, same curve |
 | DeepTraffic week draws as it scrolls in | Scroll-driven, only where supported |
+| Cursor after the build line on the home page | Blinks four times, then stays |
+| Arrow on `.explore` | .2s turn, same curve |
 | Page change | Browser view transition |
 | Links within a page | Smooth scroll |
 

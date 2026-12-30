@@ -8,9 +8,9 @@ published: true
 featured: true
 order: 2
 tone: sky
-card: wide
+card: left
 visual: import-twice
-sections: [flow, gallery, architecture, decisions, evidence]
+homeShows: image
 
 implementationStatus: { level: 'yes', note: 'USB auditor, import pipeline, search, timeline, analyzer and dashboard.' }
 testingStatus: { level: 'yes', note: '37 ingestion tests pass with a mocked database and analyzer.' }
@@ -19,13 +19,17 @@ productionReadiness: { level: 'no', note: 'An academic prototype, never a produc
 
 brief:
   problem: 'Some Windows machines have no network. When one fails, its evidence stays on it and people write notes by hand.'
+  built: 'A USB collector for Windows event logs, an import API that skips repeats, and a dashboard that links each finding to its event.'
   contribution: 'I built it as my cooperative education project, separate from the infrastructure work at the company.'
   result: A working academic prototype that keeps every finding linked to its event. It was never a production system.
 
 heroImage:
-  src: ../../assets/projects/eims/evidence.png
-  alt: 'The EIMS dashboard showing 18 collected events for a demo computer and a table of ten analysed events with their event ID, provider and severity'
+  src: ../../assets/projects/eims/log-analyzer.png
+  alt: 'The EIMS Log Analyzer with a box for pasting Event Viewer text, 117 logs analysed, 61 critical errors, a seven-day chart and a chart of event types'
 gallery:
+  - src: ../../assets/projects/eims/log-analyzer.png
+    alt: 'The EIMS Log Analyzer with a box for pasting Event Viewer text, 117 logs analysed, 61 critical errors, a seven-day chart and a chart of event types'
+    caption: 'The Log Analyzer on 30 December 2026, running on development data. The 7.74 seconds is one whole analysis on average, not the 38 ms database search below.'
   - src: ../../assets/projects/eims/evidence.png
     alt: 'The EIMS dashboard showing 18 collected events for a demo computer and a table of ten analysed events with their event ID, provider and severity'
     caption: 'The dashboard after the synthetic import. Ten findings, each with its event ID and source.'
@@ -140,7 +144,7 @@ limitations:
   - 'The stack runs as single instances, with no failover.'
   - 'It is not a certified forensic tool, and its findings are suggestions for a person to check.'
   - 'For each analysed event, the analyzer tries public web search and translation services. A site that needs evidence to stay inside its network would have to switch that off first.'
-  - 'The import run and screenshot on this page use a synthetic report, not a real machine.'
+  - 'The import run and the evidence dashboard on this page use a synthetic report, not a real machine.'
 ---
 
 ## Problem

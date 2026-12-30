@@ -8,9 +8,8 @@ published: true
 featured: true
 order: 3
 tone: white
-card: left
+card: right
 visual: forecast-week
-sections: [evidence, decisions, flow, gallery, architecture]
 
 implementationStatus: { level: 'yes', note: 'Four forecast models with ranges, two image classifiers, a vehicle counter, and a trial page that follows one live camera.' }
 testingStatus: { level: 'yes', note: '215 Python, 32 JavaScript and 45 browser tests pass on Linux.' }
@@ -19,8 +18,9 @@ productionReadiness: { level: 'no', note: 'A research demo. The live camera page
 
 brief:
   problem: 'A forecast is usually one number, and that number hides how wrong it might be.'
+  built: 'A data audit, four forecast models that each give a range, and a browser app that replays the test year.'
   contribution: 'I designed the data audit, the time split and the single-use test year, then compared four models.'
-  result: Both trained models halve the error of simple baselines on US highway data. A trial page now follows one live camera near KMITL, but its accuracy is not measured yet.
+  result: 'The 90% range held the real count in 90.3% of 8,665 test hours, and both trained models halve the error of simple baselines. This is past data from one US highway, not a live feed. A separate trial page follows one live camera, and its accuracy is not measured yet.'
 
 heroImage:
   src: ../../assets/projects/deeptraffic/forecast.png
@@ -38,9 +38,9 @@ demoLink:
   url: https://deeptraffic.vercel.app
   note: 'The forecasts replay past data. Only the live camera page is current, and it is a trial.'
 otherLinks:
-  - { label: See the test results, url: 'https://github.com/Ratthabhumi/DeepTraffic/tree/fe120ac5b23392ba268300db2b3a41c2c2440afe/results' }
+  - { label: See the test results, url: 'https://github.com/Ratthabhumi/DeepTraffic/tree/main/results' }
   - { label: Read the dataset audit, url: 'https://github.com/Ratthabhumi/DeepTraffic/blob/main/reports/dataset_audit.md' }
-  - { label: Read how pictures are counted, url: 'https://github.com/Ratthabhumi/DeepTraffic/blob/8d891f105c8f2b29b29bd5c32c163adf582e0466/docs/image_to_forecast/IMPLEMENTATION_STATUS.md' }
+  - { label: Read how pictures are counted, url: 'https://github.com/Ratthabhumi/DeepTraffic/blob/main/docs/image_to_forecast/IMPLEMENTATION_STATUS.md' }
   - { label: Read the image classifier report, url: 'https://github.com/Ratthabhumi/DeepTraffic/blob/main/docs/scene/REPORT.md' }
 
 metrics:
@@ -50,14 +50,14 @@ metrics:
     verification: rerun
     measuredAt: 2026-12-23
     source: Committed forecasts scored against a fresh UCI download
-    url: https://github.com/Ratthabhumi/DeepTraffic/tree/fe120ac5b23392ba268300db2b3a41c2c2440afe/results
+    url: https://github.com/Ratthabhumi/DeepTraffic/tree/main/results
   - value: '152'
     label: 'vehicles per hour, the average error. The best simple baseline has 288'
     kind: local
     verification: rerun
     measuredAt: 2026-12-23
     source: Committed forecasts scored against a fresh UCI download
-    url: https://github.com/Ratthabhumi/DeepTraffic/tree/fe120ac5b23392ba268300db2b3a41c2c2440afe/results
+    url: https://github.com/Ratthabhumi/DeepTraffic/tree/main/results
   - value: '215 of 215'
     label: Python tests passed
     kind: local
@@ -98,7 +98,7 @@ evidence:
     verification: rerun
     measuredAt: 2026-12-23
     source: results/ in the repository
-    url: https://github.com/Ratthabhumi/DeepTraffic/tree/fe120ac5b23392ba268300db2b3a41c2c2440afe/results
+    url: https://github.com/Ratthabhumi/DeepTraffic/tree/main/results
   - claim: Training again gives the same model
     check: Retrain from scratch on Linux
     result: 'Close, not identical: 151.3 error'
@@ -121,7 +121,7 @@ evidence:
     verification: recorded
     measuredAt: 2026-12
     source: results/scene/browser_counter.json
-    url: https://github.com/Ratthabhumi/DeepTraffic/blob/8d891f105c8f2b29b29bd5c32c163adf582e0466/results/scene/browser_counter.json
+    url: https://github.com/Ratthabhumi/DeepTraffic/blob/main/results/scene/browser_counter.json
 
 decisions:
   - chose: Split the data by time
@@ -190,7 +190,7 @@ Forecast hourly volume one hour ahead, attach a 90% range, and test whether that
 
 ## My contribution
 
-This is my student project, started for KMITL courses in deep learning and sustainability design. It covers the data audit, the evaluation design, the models, the apps and the written limitations.
+This is my student project, started for KMITL courses in deep learning and sustainability design. My work covers the data audit, the evaluation design, the models, the apps and the written limitations.
 
 ## Implementation
 

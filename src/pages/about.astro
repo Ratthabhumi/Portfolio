@@ -1,10 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Experience from '../components/Experience.astro';
 import Reach from '../components/Reach.astro';
-import portrait from '../assets/people/portrait.png';
-import chibi from '../assets/people/chibi-arms-crossed.png';
 import { profile, url } from '../data/profile';
 
 const page = (await getEntry('pages', 'about'))!;
@@ -19,11 +17,14 @@ const { Content } = await render(page);
       <p class="lede">{page.data.description}</p>
       {profile.cv && <p class="actions"><a class="button" href={url(profile.cv)}>Download CV</a></p>}
     </div>
-    <Image class="portrait" src={portrait} alt="Ratthabhumi Peansukmanee in a black shirt and a red tie" widths={[420, 700, 1000]} sizes="(min-width: 60rem) 36vw, 70vw" quality={78} loading="eager" fetchpriority="high" />
   </div></header>
   <div class="wrap about-body">
+    <section aria-labelledby="exp-h">
+      <h2 id="exp-h" class="display">Experience</h2>
+      <Experience />
+      <p class="go"><a href={`${url()}#skills`}>Search my technical skills</a> <a href={url('projects/')}>See the projects</a></p>
+    </section>
     <div class="prose"><Content /></div>
-    <Image src={chibi} alt="" width={169} class="chibi" />
   </div>
   <Reach />
 </Base>

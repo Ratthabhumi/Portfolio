@@ -1,6 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import chibi from '../../assets/people/chibi-thinking.png';
 import LabOcr from './LabOcr.astro';
 import LabChat from './LabChat.astro';
 import LabTraffic from './LabTraffic.astro';
@@ -21,7 +19,6 @@ const parts = { 'ocr-center': LabOcr, 'chat-hand': LabChat, deeptraffic: LabTraf
           <h2 id="lab-h" class="display">The Proof Lab</h2>
           <p class="lede">Work through each system yourself. The rules and results are real, the documents and machines are test ones, and everything runs in this page.</p>
         </div>
-        <Image src={chibi} alt="" width={258} class="chibi" />
       </header>
       <div class="lab-tabs needs-js" role="tablist" aria-label="Choose a project">
         {shown.map((l, i) => (

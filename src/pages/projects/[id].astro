@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Architecture from '../../components/Architecture.astro';
 import Decisions from '../../components/Decisions.astro';
 import EvidencePanel from '../../components/EvidencePanel.astro';
+import Explore from '../../components/Explore.astro';
 import Flow from '../../components/Flow.astro';
 import ProjectHero from '../../components/ProjectHero.astro';
 import ProjectMetrics from '../../components/ProjectMetrics.astro';
@@ -22,7 +23,7 @@ export async function getStaticPaths() {
 const { project, next } = Astro.props;
 const { data } = project;
 const { Content, headings } = await render(project);
-const contents = [...headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text })), { slug: 'limitations', text: 'Limitations' }];
+const contents = headings.filter((h) => h.depth === 2);
 ---
 
 <Base title={data.title} description={data.summary} tone={data.tone}>
@@ -31,66 +32,64 @@ const contents = [...headings.filter((h) => h.depth === 2).map((h) => ({ slug: h
     <div class="wrap case-body">
       <dl class="brief">
         <div><dt>The problem</dt><dd>{data.brief.problem}</dd></div>
+        <div><dt>What I built</dt><dd>{data.brief.built}</dd></div>
         <div><dt>My part</dt><dd>{data.brief.contribution}</dd></div>
         <div><dt>Where it stands</dt><dd>{data.brief.result}</dd></div>
       </dl>
       {data.metrics.length > 0 && <ProjectMetrics metrics={data.metrics} />}
 
-      {/* The project file sets this order, so each case study opens with its strongest part. */}
-      {data.sections.map((name) => (
-        <Fragment>
-          {name === 'flow' && data.flow && (
-            <section aria-labelledby="flow-h">
-              <h2 id="flow-h" class="display">How it works</h2>
-              <p class="intro">{data.flow.caption}</p>
-              <Flow steps={data.flow.steps} />
-            </section>
-          )}
-          {name === 'decisions' && data.decisions.length > 0 && (
-            <section aria-labelledby="decisions-h">
-              <h2 id="decisions-h" class="display">What I decided</h2>
-              <Decisions decisions={data.decisions} />
-            </section>
-          )}
-          {name === 'architecture' && data.architecture && (
-            <section aria-labelledby="arch-h">
-              <h2 id="arch-h" class="display">How it is built</h2>
-              <Architecture {...data.architecture} />
-              {data.technology.length > 0 && <p class="stack"><strong>Built with</strong> {data.technology.join(', ')}</p>}
-            </section>
-          )}
-          {name === 'gallery' && data.gallery.length > 0 && (
-            <section class="shots" aria-label="Screenshots">
-              {data.gallery.map((s) => (
-                <figure>
-                  <Image src={s.src} alt={s.alt} widths={[600, 1100, 1800]} sizes="(min-width: 80rem) 75rem, 92vw" />
-                  <figcaption>{s.caption}</figcaption>
-                </figure>
-              ))}
-            </section>
-          )}
-          {name === 'evidence' && (
-            <section aria-labelledby="proof-h">
-              <h2 id="proof-h" class="display">How it was checked</h2>
-              <EvidencePanel data={data} />
-            </section>
-          )}
-        </Fragment>
-      ))}
-
-      <section aria-labelledby="detail-h">
-        <h2 id="detail-h" class="display">In detail</h2>
-        <div class="case">
-          <nav class="toc" aria-label="In detail">
-            <ul>{contents.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
-          </nav>
-          <div class="prose">
-            <Content />
-            <h2 id="limitations">Limitations</h2>
-            <ul>{data.limitations.map((l) => <li>{l}</li>)}</ul>
-          </div>
-        </div>
+      {/* Every case study has the same order, so a reader knows where to look in the next one. */}
+      {data.gallery.length > 0 && (
+        <section class="shots" aria-label="Screenshots">
+          {data.gallery.map((s) => (
+            <figure>
+              <Image src={s.src} alt={s.alt} widths={[600, 1100, 1800]} sizes="(min-width: 80rem) 75rem, 92vw" />
+              <figcaption>{s.caption}</figcaption>
+            </figure>
+          ))}
+        </section>
+      )}
+      {data.flow && (
+        <section aria-labelledby="flow-h">
+          <h2 id="flow-h" class="display">How it works</h2>
+          <p class="intro">{data.flow.caption}</p>
+          <Flow steps={data.flow.steps} />
+        </section>
+      )}
+      {data.architecture && (
+        <section aria-labelledby="arch-h">
+          <h2 id="arch-h" class="display">How it is built</h2>
+          <Architecture {...data.architecture} />
+          {data.technology.length > 0 && <p class="stack"><strong>Built with</strong> {data.technology.join(', ')}</p>}
+        </section>
+      )}
+      {data.decisions.length > 0 && (
+        <section aria-labelledby="decisions-h">
+          <h2 id="decisions-h" class="display">What I decided</h2>
+          <Decisions decisions={data.decisions} />
+        </section>
+      )}
+      <section aria-labelledby="proof-h">
+        <h2 id="proof-h" class="display">How it was checked</h2>
+        <EvidencePanel data={data} />
       </section>
+      <section aria-labelledby="limits-h">
+        <h2 id="limits-h" class="display">Known limits</h2>
+        <ul class="limits">{data.limitations.map((l) => <li>{l}</li>)}</ul>
+      </section>
+
+      {contents.length > 0 && (
+        <section aria-label="In detail">
+          <Explore inside={contents.map((h) => h.text).join(', ')}>
+            <div class="case">
+              <nav class="toc" aria-label="In detail">
+                <ul>{contents.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+              </nav>
+              <div class="prose"><Content /></div>
+            </div>
+          </Explore>
+        </section>
+      )}
     </div>
     {next.id !== project.id && <ProjectNavigation next={next} />}
   </article>
