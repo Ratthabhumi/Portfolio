@@ -109,7 +109,7 @@ Breakpoints are written in rem. The main one is **60rem** (desktop layout). **48
 | Links | Underlined, offset .2em. The line thickens on hover |
 | Navigation | Text with a 3px line under the current or hovered page. No menu button; it fits at 320px |
 | `Explore` (`.explore`) | A native `<details>`. The full-width royal bar is the control. It says what is inside before anyone opens it |
-| `MoreWork` (`.more`) | Projects that are not featured, two in a row, without a picture |
+| `MoreWork` (`.more`) | Projects that are not featured, two in a row, without a picture. Always ink, so the page keeps one dark band between the pale ones |
 | `Experience` (`.jobs`) | Splits work into what I did myself, helped with and worked with |
 | `Skills` | Each skill once, with where it was used. The search box needs JavaScript, the list does not |
 | `ProjectCard` | The whole row is one link. Layout `left`, `right` or `wide` comes from the project file |
