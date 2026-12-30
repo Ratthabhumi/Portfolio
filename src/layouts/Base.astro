@@ -7,13 +7,15 @@ interface Props {
   title?: string;
   description: string;
   noindex?: boolean;
+  /** Share image, as a path in public/. Made by scripts/og-image.mjs. */
+  share?: { path: string; alt: string };
   /** Colour behind the site header, matching the top of the page. */
   tone: 'royal' | 'mist' | 'ink' | 'white' | 'sky';
 }
-const { title, description, noindex = false, tone } = Astro.props;
+const { title, description, noindex = false, share, tone } = Astro.props;
 const fullTitle = title ? `${title} | ${profile.name}` : `${profile.name} | Engineering portfolio`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const image = new URL(url('og.png'), Astro.site);
+const image = new URL(url(share?.path ?? 'og.png'), Astro.site);
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -48,7 +50,7 @@ const isCurrent = (path: string) => Astro.url.pathname.startsWith(url(path));
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${profile.name}. I build systems. I prove they work.`} />
+    <meta property="og:image:alt" content={share?.alt ?? `${profile.name}. I build systems. I prove they work.`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#1f3fe0" />
