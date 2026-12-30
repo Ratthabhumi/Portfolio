@@ -1,43 +1,15 @@
 ---
 title: About
-description: Computer Engineering student at KMITL in Bangkok, with cooperative education experience at Kanematsu Electronics (Thailand).
+description: Computer Engineering student at KMITL in Bangkok. I spent April to October 2026 on infrastructure and network work at Kanematsu Electronics (Thailand).
 ---
 
-I am a Computer Engineering student at KMITL in Bangkok. I build Python-based tools and backend systems for collecting, checking and investigating data.
+I build backend systems and automation tools, and I have worked on PC deployment and network equipment. I graduate in April 2027 and am looking for a role in infrastructure, systems, backend development or IT automation.
 
-My work has a common thread. OCR_Center keeps the original file next to the machine's reading. EIMS links every finding to the event behind it. DeepTraffic reports how often its own ranges hold. Chat_HAND records who approved each action.
-
-## Experience
-
-### Junior Engineer (Cooperative Education)
-
-Kanematsu Electronics (Thailand) Ltd., 2026
-
-- Worked in a team that deployed about 300 PCs and notebooks over three months. I handled imaging, post-deployment checks, handover and troubleshooting.
-- Assisted senior engineers in preparing about 100 enterprise servers, from hardware inspection to OS installation.
-- Assisted with Cisco Catalyst installation and VLAN setup, and used FortiGate through its GUI and CLI.
-- Developed [EIMS](/Portfolio/projects/eims/) separately as an academic prototype.
-
-## Education
-
-### B.Eng. Computer Engineering (International Program)
-
-King Mongkut's Institute of Technology Ladkrabang (KMITL), expected March to April 2027
-
-## Skills, and where I used them
-
-| Area | Tools | Used in |
-|---|---|---|
-| Backend and data | Python, FastAPI, SQL, PostgreSQL, pgvector, Redis | OCR_Center, EIMS |
-| Machine learning | PyTorch, XGBoost, scikit-learn, Tesseract | DeepTraffic, OCR_Center |
-| Agents and integration | MCP, Node.js, Claude Code, REST APIs | Chat_HAND, OCR_Center |
-| Frontend | TypeScript, Next.js, Astro | EIMS, this site |
-| Delivery | Docker Compose, Git, GitHub Actions, pytest, Playwright | OCR_Center, EIMS, this site |
-| Infrastructure | Windows Server, PowerShell, Cisco Catalyst, FortiGate, RAID, iDRAC | Kanematsu placement |
+My work has a common thread. OCR_Center keeps the original file next to the machine's reading. EIMS links every finding to the event behind it. DeepTraffic reports how often its own ranges hold. Chat_HAND records who approved each action. Bitlocker_Check asks Windows again before it says a drive is encrypted.
 
 ## How I work with AI
 
-I use AI coding tools heavily and say so. On OCR_Center and Chat_HAND they wrote much of the code. I set the requirements, choose the architecture, make the trade-offs and decide when the evidence is good enough to accept the work.
+I use AI coding tools in my projects. They wrote much of the code in OCR_Center and Chat_HAND. I set the requirements, choose the architecture, make the trade-offs and decide when the evidence is good enough to accept the work.
 
 ## Training and activities
 

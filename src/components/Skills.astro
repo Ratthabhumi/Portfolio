@@ -1,0 +1,36 @@
+---
+import { skills } from '../data/skills';
+import { getProjects } from '../data/projects';
+import { url } from '../data/profile';
+const titles = new Map((await getProjects()).map((p) => [p.id, p.data.title]));
+const total = skills.reduce((n, g) => n + g.items.length, 0);
+---
+
+<section class="skills wrap" id="skills" aria-labelledby="skills-h">
+  <h2 id="skills-h" class="display">Technical skills</h2>
+  <p class="intro">Each one says where I used it. "Assisted" means a senior engineer led the work. "Worked with" means I used it on the job but did not lead that work.</p>
+  <div class="skill-search needs-js">
+    <label for="skill-q" class="meta">Search skills or projects</label>
+    <input id="skill-q" type="search" placeholder="FortiGate, Python, EIMS" autocomplete="off" spellcheck="false" />
+    <p id="skill-count" role="status">{total} skills</p>
+  </div>
+  <div class="skill-groups">
+    {skills.map((g) => (
+      <section data-group>
+        <h3>{g.name}</h3>
+        <ul>
+          {g.items.map(([name, ...places]) => (
+            <li data-skill={[name, g.name, ...places.map((p) => titles.get(p) ?? p)].join(' ').toLowerCase()}>
+              <strong>{name}</strong>
+              <span class="meta">{places.map((p, i) => <>{i > 0 && ', '}{titles.has(p) ? <a href={url(`projects/${p}/`)}>{titles.get(p)}</a> : p}</>)}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</section>
+
+<script>
+  import '../scripts/skills';
+</script>

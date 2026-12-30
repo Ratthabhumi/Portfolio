@@ -1,6 +1,6 @@
 # Add or change a project
 
-One Markdown file is one project. You do not need to edit any page or component. The project list, the case study, the status table on the home page and the sitemap all update from the file.
+One Markdown file is one project. You do not need to edit any page or component. The project list, the case study, the status table on the project list and the sitemap all update from the file.
 
 ## The seven steps
 
@@ -35,16 +35,16 @@ On GitHub, the Actions tab shows step 6 as it runs. You can also edit a file on 
 
 ## Fields
 
-The build needs these: `title`, `tagline`, `summary`, `category`, `updatedAt`, the four status fields, `brief` and at least one entry in `limitations`.
+The build needs these: `title`, `tagline`, `summary`, `category`, `updatedAt`, the four status fields, `brief` (problem, built, contribution, result) and at least one entry in `limitations`.
 
 Everything else is optional, and its part of the page is left out when it is missing. The template shows each one.
 
 | Field | What it does |
 | --- | --- |
 | `published` | `false`, or leaving it out, keeps the page, its images and every link to it off the public site. The file itself is still readable in this public repository |
-| `featured` | `true` adds a full-width band on the home page |
+| `featured` | `true` adds a full-width band on the home page and the project list. Other projects get a shorter entry under More engineering work |
 | `order` | Lower comes first |
-| `tone`, `card`, `sections` | Page colour, layout in the project list, and the order of the sections. Vary them so that two neighbours do not look alike |
+| `tone`, `card` | Page colour and layout in the project list. Vary them so that two neighbours do not look alike. Every case study has the same order of sections |
 | `visual`, `homeShows` | A diagram drawn for one project. Leave both out unless you build one in `src/components/visuals/` |
 | `accessNote` | Say why the source is not public |
 | `metrics`, `evidence` | Every entry needs a source, a date, a kind and a verification. See the evidence guide |
@@ -98,4 +98,4 @@ Text that is cut short or an unknown field usually means a missing pair of quote
 
 Set `published: false` and push. The page and its links disappear on the next deploy. The file and its pictures stay in the public Git history, even if you delete them, so never commit something that has to stay private.
 
-The four current projects also have a demonstration in the Proof Lab on the home page. It hides itself when its project is not published. A new project does not need one.
+OCR_Center, EIMS, DeepTraffic and Chat_HAND also have a demonstration in the Proof Lab on the home page. It hides itself when its project is not published. A new project does not need one.

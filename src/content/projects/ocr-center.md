@@ -11,7 +11,6 @@ tone: mist
 card: right
 visual: ocr-scan
 homeShows: image
-sections: [gallery, flow, decisions, architecture, evidence]
 
 implementationStatus: { level: 'yes', note: 'The tool uploads files, reads them with OCR, reads formulas on my machine, keeps correction history, searches, and has REST, MCP, and a public demo.' }
 testingStatus: { level: 'yes', note: '95 tests and 24 end-to-end checks pass, on synthetic documents.' }
@@ -20,8 +19,9 @@ productionReadiness: { level: 'partly', note: 'I use it on my own machine, and i
 
 brief:
   problem: 'I wanted usable text, the original file left unchanged, and a way to fix mistakes without losing what the OCR first read.'
+  built: 'A web page, REST API and MCP server that read a document, show each line next to the original, and store my corrections beside the first reading.'
   contribution: 'This is my own project. I set the scope, the architecture, and the acceptance tests, and I tested it before accepting the work. Claude wrote much of the code under my direction. You can see that in the commit history. I use the tool on my own machine.'
-  result: 'On 30 photographed slides, OpenThai read 4.7% of characters wrong and Tesseract read 50.1%. Those numbers describe only these slides. Formulas and charts are not counted.'
+  result: 'On 30 photographed slides, OpenThai read 4.7% of characters wrong and Tesseract read 50.1%. Formulas and charts are not counted. The numbers describe only these slides, and accuracy on real invoices is not measured yet.'
 
 heroImage:
   src: ../../assets/projects/ocr-center/review-formulas.png

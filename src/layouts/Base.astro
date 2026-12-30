@@ -20,6 +20,7 @@ const person = {
   name: profile.name,
   alternateName: profile.nameThai,
   url: new URL(url(), Astro.site).href,
+  description: 'Computer Engineering student working on backend systems, infrastructure, networking and automation',
   affiliation: { '@type': 'CollegeOrUniversity', name: "King Mongkut's Institute of Technology Ladkrabang" },
   sameAs: [profile.github, profile.linkedin, profile.fastwork],
 };
@@ -55,6 +56,7 @@ const isCurrent = (path: string) => Astro.url.pathname.startsWith(url(path));
     <link rel="sitemap" href={url('sitemap-index.xml')} />
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-body" />
+    <Font cssVariable="--font-mono" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>

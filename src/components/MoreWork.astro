@@ -1,0 +1,32 @@
+---
+import StatusDisplay from './StatusDisplay.astro';
+import { url } from '../data/profile';
+import { labs } from '../data/labs';
+import type { Project } from '../data/projects';
+interface Props {
+  projects: Project[];
+}
+const { projects } = Astro.props;
+---
+
+<section class="more wrap" id="more-work" aria-labelledby="more-h">
+  <h2 id="more-h" class="display">More engineering work</h2>
+  <ul>
+    {projects.map(({ id, data }) => (
+      <li>
+        <p class="meta">{data.category}</p>
+        <h3 class="display"><a href={url(`projects/${id}/`)}>{data.title}</a></h3>
+        <p class="tagline">{data.tagline}</p>
+        <p>{data.brief.built}</p>
+        <StatusDisplay data={data} short />
+        <p class="go">
+          <a href={url(`projects/${id}/`)}>Read the {data.title} case study</a>
+          {data.repositoryLink && <a href={data.repositoryLink} aria-label={`Source code of ${data.title}`}>Source code</a>}
+          {labs.some((l) => l.id === id) && <a href={`${url()}#lab-${id}`}>Try {data.title} in the Proof Lab</a>}
+        </p>
+        {data.accessNote && <p class="access">{data.accessNote}</p>}
+      </li>
+    ))}
+  </ul>
+  <p class="small-tool"><a href="https://github.com/Ratthabhumi/Sticker_OCR">Sticker_OCR</a> is a smaller Windows tool. It reads serial numbers from photos of device stickers, asks me to confirm, then creates the matching USB folders and a CSV log. It has no automated tests.</p>
+</section>

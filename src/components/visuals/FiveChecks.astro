@@ -1,0 +1,17 @@
+---
+const checks = [
+  ['Drive', 'C:'],
+  ['Percentage encrypted', '100%'],
+  ['Conversion status', 'Fully Encrypted'],
+  ['Recovery password', 'Exists'],
+  ['Protection status', 'Protection On'],
+];
+---
+
+<figure class="five">
+  <ol>
+    {checks.map(([name, want]) => <li><span>{name}</span><b>{want}</b></li>)}
+  </ol>
+  <p class="five-end"><span>All five true</span><b>COMPLETE</b></p>
+  <figcaption>What the script needs to see before it writes COMPLETE. If one is missing, the result says incomplete.</figcaption>
+</figure>

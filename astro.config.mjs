@@ -33,5 +33,13 @@ export default defineConfig({
         ],
       },
     },
+    {
+      // For labels, dates and other metadata only.
+      provider: fontProviders.local(),
+      name: 'JetBrains Mono',
+      cssVariable: '--font-mono',
+      fallbacks: ['monospace'],
+      options: { variants: [{ weight: '100 800', style: 'normal', unicodeRange: LATIN, src: ['./node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2'] }] },
+    },
   ],
 });

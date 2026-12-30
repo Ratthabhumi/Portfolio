@@ -1,0 +1,26 @@
+---
+import { education, placement } from '../data/experience';
+---
+
+<div class="jobs">
+  <article>
+    <header>
+      <p class="meta">{placement.when}</p>
+      <h3>{placement.role}</h3>
+      <p>{placement.place}</p>
+    </header>
+    <div>
+      <p class="job-sum">{placement.summary}</p>
+      <dl>
+        {placement.groups.map((g) => <div><dt class="meta">{g.name}</dt>{g.items.map((i) => <dd>{i}</dd>)}</div>)}
+      </dl>
+    </div>
+  </article>
+  <article>
+    <header>
+      <p class="meta">{education.when}</p>
+      <h3>{education.degree}</h3>
+      <p>{education.place}</p>
+    </header>
+  </article>
+</div>

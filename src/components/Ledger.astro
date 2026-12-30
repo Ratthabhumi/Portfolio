@@ -1,0 +1,25 @@
+---
+import Level from './Level.astro';
+import { url } from '../data/profile';
+import { statuses, type Project } from '../data/projects';
+interface Props {
+  projects: Project[];
+}
+---
+
+<section class="ledger wrap" aria-labelledby="ledger-h">
+  <h2 id="ledger-h" class="display">How far each one has really gone</h2>
+  <table>
+    <thead><tr><th scope="col">Project</th>{statuses.map(([, label]) => <th scope="col">{label}</th>)}</tr></thead>
+    <tbody>
+      {Astro.props.projects.map((p) => (
+        <tr>
+          <th scope="row"><a href={url(`projects/${p.id}/`)}>{p.data.title}</a></th>
+          {statuses.map(([key, label]) => (
+            <td data-label={label}><Level level={p.data[key].level} /><span>{p.data[key].note}</span></td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</section>
