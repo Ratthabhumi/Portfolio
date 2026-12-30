@@ -3,13 +3,14 @@ import OcrScan from './visuals/OcrScan.astro';
 import ApprovalGate from './visuals/ApprovalGate.astro';
 import ForecastWeek from './visuals/ForecastWeek.astro';
 import ImportTwice from './visuals/ImportTwice.astro';
+import FiveChecks from './visuals/FiveChecks.astro';
 
 interface Props {
-  name: 'ocr-scan' | 'approval-gate' | 'forecast-week' | 'import-twice';
+  name: 'ocr-scan' | 'approval-gate' | 'forecast-week' | 'import-twice' | 'five-checks';
   /** A small version for the project list, if the diagram has one. */
   compact?: boolean;
 }
-const Picked = { 'ocr-scan': OcrScan, 'approval-gate': ApprovalGate, 'forecast-week': ForecastWeek, 'import-twice': ImportTwice }[Astro.props.name];
+const Picked = { 'ocr-scan': OcrScan, 'approval-gate': ApprovalGate, 'forecast-week': ForecastWeek, 'import-twice': ImportTwice, 'five-checks': FiveChecks }[Astro.props.name];
 ---
 
 <Picked compact={Astro.props.compact} />

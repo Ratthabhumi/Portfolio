@@ -1,31 +1,21 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Ledger from '../../components/Ledger.astro';
+import MoreWork from '../../components/MoreWork.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getProjects } from '../../data/projects';
 
 const projects = await getProjects();
-const tools = [
-  {
-    title: 'Sticker OCR',
-    href: 'https://github.com/Ratthabhumi/Sticker_OCR',
-    text: 'A Windows desktop tool that reads serial numbers from device stickers, creates the matching USB folders and writes a CSV log.',
-  },
-  {
-    title: 'BitLocker Check',
-    href: 'https://github.com/Ratthabhumi/Bitlocker_Check',
-    text: 'A portable PowerShell utility that checks and completes BitLocker encryption on drive C: and keeps append-only evidence files.',
-  },
-];
+const featured = projects.filter((p) => p.data.featured);
+const more = projects.filter((p) => !p.data.featured);
 ---
 
-<Base title="Projects" description="Case studies in document OCR, agent infrastructure, traffic forecasting and infrastructure evidence, each with its tests and limits." tone="royal">
+<Base title="Projects" description="Case studies in document OCR, traffic forecasting, Windows infrastructure and automation, each with its tests and limits." tone="royal">
   <header class="page-head tone-royal"><div class="wrap">
     <h1 class="display">Projects</h1>
     <p class="lede">Each case study covers the problem, my part in it, the design, the evidence and what is still missing.</p>
   </div></header>
-  <ul class="index">{projects.map((project) => <ProjectCard project={project} />)}</ul>
-  <section class="tools wrap" aria-labelledby="tools-h">
-    <h2 id="tools-h" class="display">Smaller tools</h2>
-    <ul>{tools.map((t) => <li><h3><a href={t.href}>{t.title}</a></h3><p>{t.text}</p></li>)}</ul>
-  </section>
+  <ul class="index">{featured.map((project) => <ProjectCard project={project} />)}</ul>
+  {more.length > 0 && <MoreWork projects={more} />}
+  <Ledger projects={projects} />
 </Base>

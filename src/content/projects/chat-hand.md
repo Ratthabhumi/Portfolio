@@ -5,12 +5,11 @@ summary: 'A control plane that lets ChatGPT direct coding agents on my PC, with 
 category: Agent infrastructure
 updatedAt: 2026-12-23
 published: true
-featured: true
+featured: false
 order: 4
 tone: ink
 card: wide
 visual: approval-gate
-sections: [decisions, architecture, evidence, flow, gallery]
 
 implementationStatus: { level: 'yes', note: '19 MCP tools, sandboxed jobs, local approvals and expiring grants.' }
 testingStatus: { level: 'partly', note: Security suites pass. The full repository suite still has one failing check. }
@@ -19,6 +18,7 @@ productionReadiness: { level: 'no', note: 'One owner, one Windows PC. Not a host
 
 brief:
   problem: 'A coding agent runs with all of my rights on the PC, so one wrong instruction can touch the wrong project.'
+  built: 'A control plane on my PC that holds each job until I approve it, runs it in a sandbox, checks what changed and logs the result.'
   contribution: 'I defined the rules, the approval model and each milestone. AI tools wrote the code under my review.'
   result: 'A private prototype I use myself. Real ChatGPT jobs run in a sandbox, and stop when I withdraw approval.'
 

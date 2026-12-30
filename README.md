@@ -22,10 +22,12 @@ If port 4321 already serves a preview, the tests reuse it. Stop it with `npx ast
 | To change | Edit |
 | --- | --- |
 | A project | `src/content/projects/<name>.md` |
-| About, experience, skills | `src/content/pages/about.md` |
+| About | `src/content/pages/about.md` |
+| Experience and education | `src/data/experience.ts`, shown on the home page and About |
+| Skills | `src/data/skills.ts` |
 | Profile links | `src/data/profile.ts` |
 | CV | Add or replace `public/Ratthabhumi_Peansukmanee_CV.pdf`, keeping the name |
-| Home page headline and skills | `src/pages/index.astro`. For the share image, edit `scripts/og-image.mjs` and run `npm run og` |
+| Home page headline and focus areas | `src/pages/index.astro`. For the share image, edit `scripts/og-image.mjs` and run `npm run og` |
 | Colours and type | The first 20 lines of `src/styles/global.css` |
 | The design itself | Read `.interface-design/system.md` first. [UI skills](docs/UI_SKILLS.md) lists the Claude Code skills set up for this |
 
@@ -60,11 +62,12 @@ The site shows a project only when it has `published: true`. A missing field, an
 | Case study and project list | `src/pages/projects/`, from components such as `ProjectHero`, `ProjectCard` and `EvidencePanel` |
 | Diagrams of recorded results | `src/components/visuals/` |
 | The Proof Lab | `src/components/lab/`, `src/scripts/lab.ts` and recorded data in `src/data/lab/` |
+| Skill search on the home page | `src/scripts/skills.ts` |
 | "Check this page" on the home page | `src/scripts/check-page.ts` |
 
 The only JavaScript is on the home page. It makes no requests, stores nothing, and the page can be read without it. Red marks only the points where work gets checked.
 
-The portrait is a real photo with its background removed. The illustrated character appears in the Proof Lab, About, Contact and the 404 page.
+The portrait is a real photo with its background removed. It appears once, on the home page. The illustrated character appears next to the contact links and on the 404 page.
 
 Without the CV file, every link to it disappears and its download test is skipped.
 

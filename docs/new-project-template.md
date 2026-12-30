@@ -19,6 +19,7 @@ productionReadiness: { level: 'no', note: 'What is missing before others can dep
 
 brief:
   problem: 'What was going wrong, and for whom.'
+  built: 'What exists now, in one sentence.'
   contribution: 'What you did yourself, and what others or AI tools did.'
   result: 'Where it stands today.'
 
@@ -27,7 +28,7 @@ limitations:
 
 # Everything below is optional. Delete the # at the start of each line you want.
 
-# featured: true          # adds a full-width band on the home page
+# featured: true          # adds a full-width band on the home page and the project list
 # order: 5                # lower comes first
 # tone: mist              # mist, ink, white or sky
 # card: right             # picture on the right, left, or wide
@@ -82,7 +83,6 @@ limitations:
 #         - { name: Web page, detail: 'What it does' }
 #         - { name: Validator, detail: 'What it checks', check: true }
 
-# sections: [flow, decisions, architecture, gallery, evidence]
 ---
 
 ## Problem

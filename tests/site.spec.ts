@@ -76,7 +76,7 @@ for (const path of pages) {
           .filter((r) => r.name.endsWith('.js'))
           .reduce((sum, r) => sum + r.decodedBodySize, 0),
       );
-      // Only the home page has a script file, for the Proof Lab.
+      // Only the home page has script files, for the Proof Lab, the skill search and the page check.
       expect(script).toBeLessThanOrEqual(path === BASE ? 30_000 : 0);
     });
   });
