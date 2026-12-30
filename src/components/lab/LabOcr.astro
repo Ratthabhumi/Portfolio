@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import LabDemo from './LabDemo.astro';
+import page from '../../assets/projects/ocr-center/invoice-scan.png';
+import data from '../../data/lab/ocr.json';
+
+const steps = [
+  { name: 'Original', say: 'A synthetic invoice, scanned at a slight angle with added noise. OCR_Center stores this file and never changes it.' },
+  { name: 'Read', say: 'The engine returned 12 lines, each with a confidence score. Here all 12 match the page. On a real document nobody knows that yet, so choose which lines a person should check.' },
+  { name: 'Check', say: 'These are the lines you chose. Compare each one with the page, or change one to see how a correction is stored.' },
+  { name: 'Result', say: "The machine's reading and your check are stored side by side. Neither one replaces the other." },
+];
+const thai = (s: string) => (/[\u0E00-\u0E7F]/.test(s) ? 'th' : undefined);
+---
+
+<LabDemo id="ocr-center" title="Does it read what the page says?" steps={steps} note="Real OCR_Center output (Tesseract) on a synthetic invoice. Lower-quality scans can be misread, so a person checks the result.">
+  <div class="lab-ocr">
+    <div class="scan-page" data-on="0 1 2">
+      <Image src={page} alt="A noisy, slightly rotated synthetic invoice in Thai and English" widths={[560, 1120]} sizes="(min-width: 60rem) 42rem, 92vw" quality={60} />
+      {data.lines.map((l, i) => (
+        <i data-box={i} data-on="1 2" aria-hidden="true" style={`left:${l.box[0]}%;top:${l.box[1]}%;width:${l.box[2]}%;height:${l.box[3]}%`}></i>
+      ))}
+    </div>
+    <div data-on="1">
+      <p class="field needs-js">
+        <label for="ocr-cut">Send lines scoring under <output id="ocr-cut-out" for="ocr-cut">94.2</output> to a person</label>
+        <input id="ocr-cut" type="range" min="93.5" max="97" step="0.1" value="94.2" />
+      </p>
+      <p class="verdict needs-js" id="ocr-verdict" aria-live="polite"></p>
+      <ol class="lab-lines">
+        {data.lines.map((l, i) => (
+          <li data-line={i} data-score={l.score}><span lang={thai(l.text)}>{l.text}</span><b>{l.score.toFixed(1)}</b></li>
+        ))}
+      </ol>
+    </div>
+    <div data-on="2" class="lab-fix">
+      {data.lines.map((l, i) => (
+        <p class="fix">
+          <label for={`fix-${i}`}>Read as <q lang={thai(l.text)}>{l.text}</q>, score {l.score.toFixed(1)}</label>
+          <input id={`fix-${i}`} data-fix={i} data-truth={l.truth} lang={thai(l.truth)} value={l.text} autocomplete="off" spellcheck="false" />
+          <span class="fix-state" aria-live="polite"></span>
+        </p>
+      ))}
+      <button type="button" class="textlink needs-js" id="ocr-fill">Put the machine's reading back</button>
+    </div>
+  </div>
+  <div data-on="3" class="lab-two">
+    <div><h5>Machine reading</h5><pre tabindex="0" aria-label="Machine reading" id="ocr-machine">{data.lines.map((l) => l.text).join('\n')}</pre></div>
+    <div><h5>Correction by a person</h5><pre tabindex="0" aria-label="Correction by a person" id="ocr-human">No corrections.</pre></div>
+    <p class="verdict needs-js" id="ocr-kept"></p>
+  </div>
+</LabDemo>

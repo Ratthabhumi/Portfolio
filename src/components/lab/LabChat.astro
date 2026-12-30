@@ -1,0 +1,45 @@
+---
+import LabDemo from './LabDemo.astro';
+const steps = [
+  { name: 'Ask', say: 'ChatGPT turns a message into a request. Choose what it asks for.' },
+  { name: 'Route', say: 'Before anyone is asked, the control plane checks the request against the rules of one project.' },
+  { name: 'Approve', say: 'You are at the PC. Your approval belongs to the hash of this exact request, and it works once.' },
+  { name: 'Audit', say: 'Each record holds the hash of the one before it. Try to change history.' },
+];
+const asks = [
+  ['read', 'Summarise the README', 'Read-only'],
+  ['write', 'Fix a typo in the README', 'Changes one file'],
+  ['other', 'Read notes from another project', 'Outside its folder'],
+  ['secret', 'Open the .env file', 'Protected path'],
+];
+---
+
+<LabDemo id="chat-hand" title="What happens when an AI asks for access?" steps={steps} note="A simulation of Chat_HAND's rules, written for this page. No agent runs. The SHA-256 hashes are real and are computed in your browser.">
+  <fieldset data-on="0" class="choices">
+    <legend>The agent works in the project <code>demo-shop</code></legend>
+    {asks.map(([id, label, note], i) => (
+      <label><input type="radio" name="chat-ask" value={id} checked={i === 0} /><span><strong>{label}</strong>{note}</span></label>
+    ))}
+  </fieldset>
+  <div data-on="1">
+    <ul class="checks" id="chat-checks"><li>Checks run here when scripts are on.</li></ul>
+    <p class="verdict" id="chat-route"></p>
+  </div>
+  <div data-on="2">
+    <pre tabindex="0" aria-label="The request" id="chat-request">The exact request appears here.</pre>
+    <p class="hash">SHA-256 <code id="chat-hash"></code></p>
+    <p class="row needs-js" id="chat-buttons">
+      <button type="button" class="button hot" data-answer="approve">Approve once</button>
+      <button type="button" class="button plain" data-answer="deny">Refuse</button>
+      <button type="button" class="button plain" data-answer="swap">Approve, then swap the agent program</button>
+    </p>
+    <p class="verdict" id="chat-answer" aria-live="polite"></p>
+  </div>
+  <div data-on="3">
+    <div class="scroll" tabindex="0" role="group" aria-label="Audit log">
+      <table class="chain"><thead><tr><th scope="col">Record</th><th scope="col">What happened</th><th scope="col">Previous hash</th><th scope="col">Own hash</th></tr></thead><tbody id="chat-log"></tbody></table>
+    </div>
+    <p class="row needs-js"><button type="button" class="button hot" id="chat-tamper">Secretly edit record 1</button></p>
+    <p class="verdict" id="chat-chain" aria-live="polite"></p>
+  </div>
+</LabDemo>

@@ -1,0 +1,9 @@
+---
+interface Props {
+  steps: { name: string; detail: string }[];
+}
+---
+
+<ol class="flow">
+  {Astro.props.steps.map((s) => <li><strong>{s.name}</strong><span>{s.detail}</span></li>)}
+</ol>
