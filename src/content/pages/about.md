@@ -9,7 +9,11 @@ My work has a common thread. OCR_Center keeps the original file next to the mach
 
 ## How I work with AI
 
-I use AI coding tools in my projects. They wrote much of the code in OCR_Center and Chat_HAND. I set the requirements, choose the architecture, make the trade-offs and decide when the evidence is good enough to accept the work.
+I use AI coding tools and agents as part of my engineering workflow, from implementation and debugging to testing.
+
+I take responsibility for defining requirements, designing the system, choosing the technical approach, and setting clear boundaries for what AI can do. I review the results, verify behavior through tests and evidence, and decide what is ready to be accepted.
+
+I don't treat generated code as finished work. The system needs to work, its limitations need to be understood, and the final decisions remain mine.
 
 ## Training and activities
 
